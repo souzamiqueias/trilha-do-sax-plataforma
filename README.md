@@ -290,6 +290,12 @@ where bucket_id = 'recordings'
 
   Apague só os que aparecerem nessa lista. Com poucos alunos, conferir isso uma vez
   por mês basta.
+- **Parada automática da gravação:** a captura para sozinha aos 9 MB (o gravador
+  recebe blocos de 1 em 1 segundo e acompanha o tamanho em tempo real). A trava
+  final de 10 MB continua valendo antes do upload.
+- **Consentimento:** o registro é feito somente pelo servidor (service_role) — o
+  aluno não tem permissão de escrita na tabela `consents` e não consegue alterar
+  o próprio registro depois de dado.
 - **Referência de custo para profissionalizar:** Vercel Pro US$ 20/mês + Supabase Pro
   US$ 25/mês = **~US$ 45/mês** (antes de impostos e excedentes). Não é necessário agora.
 

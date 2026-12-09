@@ -20,9 +20,11 @@ import type { Instrument, Lesson, Mission } from './types';
  *   gabarito em lib/content.ts. O cliente nunca envia "score".
  * - Gravação: o caminho no Storage é validado (pasta do aluno e da missão)
  *   e o arquivo é conferido (tipo áudio, tamanho) antes de registrar. O
- *   consentimento é conferido no servidor (não só na tela), os metadados de
- *   tamanho e MIME são obrigatórios e o arquivo rejeitado é removido do
- *   Storage para não ficar órfão.
+ *   consentimento é conferido no servidor (não só na tela) e registrado
+ *   somente aqui, com service_role — o aluno não tem INSERT/UPDATE na
+ *   tabela `consents` e não consegue alterar o próprio registro. Os
+ *   metadados de tamanho e MIME são obrigatórios e o arquivo rejeitado é
+ *   removido do Storage para não ficar órfão.
  * - Missão: só conclui se a missão existe, é do tipo certo e a lição está
  *   desbloqueada para o aluno.
  * - XP, minutos, dificuldades e recomendações: só via funções SECURITY
@@ -395,9 +397,16 @@ export async function setInstrument(instrument: Instrument): Promise<{ ok: boole
 }
 
 export async function saveConsent(): Promise<{ ok: boolean }> {
-  const { supabase, user } = await currentUser();
+  const { user } = await currentUser();
   if (!user) return { ok: false };
-  const { error } = await supabase.from('consents').upsert({
+  // O consentimento é registrado SOMENTE aqui, com service_role: o aluno
+  // não tem permissão de INSERT/UPDATE na tabela `consents`, então não
+  // consegue alterar o próprio registro depois de dado (nem apagar o
+  // consentimento, nem mudar a data). Sem a chave service_role, falha
+  // de forma controlada.
+  const admin = adminClient();
+  if (!admin) return { ok: false };
+  const { error } = await admin.from('consents').upsert({
     student_id: user.id,
     recording_consent: true,
     consented_at: new Date().toISOString(),

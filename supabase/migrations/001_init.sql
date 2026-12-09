@@ -344,14 +344,14 @@ drop policy if exists "cs_all" on public.consents;
 drop policy if exists "cs_select" on public.consents;
 create policy "cs_select" on public.consents for select
   using (student_id = auth.uid() or public.is_teacher());
+-- O aluno NÃO tem INSERT nem UPDATE em `consents`: o registro é feito
+-- somente pela server action `saveConsent` (service_role). Assim o aluno
+-- não consegue alterar o próprio registro depois de dado — nem apagar o
+-- consentimento, nem mudar a data. As linhas `drop policy` abaixo removem
+-- as políticas antigas de escrita caso a migração seja reaplicada num
+-- banco que já as tenha.
 drop policy if exists "cs_insert" on public.consents;
-create policy "cs_insert" on public.consents for insert
-  with check (student_id = auth.uid());
 drop policy if exists "cs_update" on public.consents;
-create policy "cs_update" on public.consents for update
-  using (student_id = auth.uid())
-  with check (student_id = auth.uid());
--- O upsert do consentimento precisa do UPDATE da própria linha.
 
 -- ============ Funções atômicas (SECURITY DEFINER, só service_role) ============
 -- Chamadas SOMENTE pelas server actions (lib/actions.ts), com o cliente

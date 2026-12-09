@@ -90,7 +90,11 @@ export default function Recorder({
         setLocalUrl(url);
         (audioRef as React.MutableRefObject<HTMLAudioElement | null>).current?.load?.();
       };
-      rec.start();
+      // O intervalo de 1000 ms é obrigatório para o auto-stop funcionar:
+      // sem ele, o `ondataavailable` só dispara quando a gravação é
+      // interrompida, o contador de bytes nunca cresce durante a gravação
+      // e o limite de 9 MB nunca é atingido no meio da captura.
+      rec.start(1000);
       setRecording(true);
     } catch {
       setError('Não consegui acessar o microfone. Verifique a permissão do navegador e tente de novo.');
