@@ -66,6 +66,11 @@ export default function Recorder({
   const startRecording = async () => {
     setError('');
     setLimitReached(false);
+    // Se o trecho anterior estava tocando, pausa para não tocar por cima
+    // da nova gravação.
+    if (audioRef.current) {
+      audioRef.current.pause();
+    }
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       streamRef.current = stream;
