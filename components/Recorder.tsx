@@ -72,7 +72,18 @@ export default function Recorder({
       audioRef.current.pause();
     }
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      if (!navigator.mediaDevices?.getUserMedia) {
+        throw new Error('mic-indisponivel');
+      }
+      // O pedido de microfone pode ficar pendente para sempre num navegador
+      // sem microfone (sem erro e sem pedido de permissão) — o botão
+      // pareceria morto. O timeout de 8 s garante uma mensagem ao aluno.
+      const stream = await Promise.race([
+        navigator.mediaDevices.getUserMedia({ audio: true }),
+        new Promise<never>((_, reject) =>
+          setTimeout(() => reject(new Error('mic-timeout')), 8000),
+        ),
+      ]);
       streamRef.current = stream;
       chunksRef.current = [];
       bytesRef.current = 0;
