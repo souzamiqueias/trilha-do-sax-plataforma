@@ -4,13 +4,13 @@
 -- quizzes) vive no código (lib/content.ts) — o banco guarda só o progresso.
 --
 -- SEGURANÇA (revisão técnica, sem nenhuma política genérica FOR ALL):
--- - Aluno: SELECT só das próprias linhas. INSERT de aluno existe SÓ em
---   consents (o próprio consentimento). mission_progress, quiz_attempts e
---   recordings NÃO têm política de INSERT: esses registros só são criados
---   pelas server actions com a chave service_role, depois de validação no
---   servidor. Sem isso, um aluno poderia inserir progresso falso direto no
---   banco, sem passar pela interface (ex.: missão concluída, quiz com nota
---   máxima, gravação fictícia) e avançar na trilha sem fazer nada.
+-- - Aluno: SELECT só das próprias linhas. O aluno NÃO tem INSERT em
+--   nenhuma tabela: consents, mission_progress, quiz_attempts e
+--   recordings só são escritos pelas server actions com a chave
+--   service_role, depois de validação no servidor. Sem isso, um aluno
+--   poderia inserir progresso falso direto no banco, sem passar pela
+--   interface (ex.: missão concluída, quiz com nota máxima, gravação
+--   fictícia, consentimento alterado) e avançar na trilha sem fazer nada.
 -- - XP, minutos de prática, dificuldades e recomendações: SÓ via funções
 --   SECURITY DEFINER (award_xp, add_activity_minutes,
 --   increment_difficulty, add_recommendation_once). Essas funções só podem
