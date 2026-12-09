@@ -26,7 +26,21 @@
 -- - A chave service_role NUNCA aparece no código do cliente.
 -- - Ninguém pode se promover a professor sozinho (trigger abaixo).
 
--- ============ Função auxiliar: é professor? ============
+-- ============ profiles ============
+create table if not exists public.profiles (
+  id uuid primary key references auth.users(id) on delete cascade,
+  email text not null,
+  name text not null default '',
+  role text not null default 'student' check (role in ('student', 'teacher')),
+  instrument text check (instrument in ('alto', 'tenor')),
+  created_at timestamptz not null default now()
+);
+alter table public.profiles enable row level security;
+
+-- Função auxiliar: é professor? Fica AQUI, depois da tabela `profiles`:
+-- funções LANGUAGE sql têm o corpo validado na criação, então definir
+-- antes da tabela quebra a migração num banco novo (ERROR 42P01).
+-- Todas as políticas abaixo usam esta função.
 create or replace function public.is_teacher()
 returns boolean
 language sql
@@ -38,17 +52,6 @@ as $$
     where p.id = auth.uid() and p.role = 'teacher'
   );
 $$;
-
--- ============ profiles ============
-create table if not exists public.profiles (
-  id uuid primary key references auth.users(id) on delete cascade,
-  email text not null,
-  name text not null default '',
-  role text not null default 'student' check (role in ('student', 'teacher')),
-  instrument text check (instrument in ('alto', 'tenor')),
-  created_at timestamptz not null default now()
-);
-alter table public.profiles enable row level security;
 
 drop policy if exists "profiles_select" on public.profiles;
 create policy "profiles_select" on public.profiles for select
