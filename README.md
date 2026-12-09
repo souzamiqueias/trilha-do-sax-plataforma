@@ -296,6 +296,11 @@ where bucket_id = 'recordings'
 - **Consentimento:** o registro é feito somente pelo servidor (service_role) — o
   aluno não tem permissão de escrita na tabela `consents` e não consegue alterar
   o próprio registro depois de dado.
+- **Privilégios de tabela:** a migração inclui `GRANT`s para `authenticated` e
+  `service_role` em todas as tabelas — sem eles o PostgREST devolve 42501 até
+  para o aluno ler a própria linha. As políticas RLS continuam sendo quem
+  restringe o acesso por linha; os RPCs de XP seguem com EXECUTE só para
+  service_role.
 - **Referência de custo para profissionalizar:** Vercel Pro US$ 20/mês + Supabase Pro
   US$ 25/mês = **~US$ 45/mês** (antes de impostos e excedentes). Não é necessário agora.
 

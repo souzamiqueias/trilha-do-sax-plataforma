@@ -538,3 +538,15 @@ create policy "ref_storage_select" on storage.objects for select
 drop policy if exists "ref_storage_delete" on storage.objects;
 create policy "ref_storage_delete" on storage.objects for delete
   using (bucket_id = 'reference-audios' and public.is_teacher());
+
+-- ============ Privilégios de tabela (OBRIGATÓRIO) ============
+-- Tabelas criadas via SQL não recebem privilégios automaticamente no
+-- Supabase: sem estes GRANTs, o PostgREST devolve 42501 ("permission
+-- denied") até para o aluno ler a PRÓPRIA linha — e até o service_role
+-- falha nas escritas do servidor. As políticas RLS acima continuam sendo
+-- quem restringe o acesso por linha (aluno só vê/escreve o que a política
+-- permite); o GRANT apenas habilita a tabela para o papel.
+-- As funções RPC (award_xp etc.) NÃO entram aqui: continuam com EXECUTE
+-- só para service_role, como definido acima.
+grant select, insert, update, delete on all tables in schema public to authenticated, service_role;
+grant usage, select on all sequences in schema public to authenticated, service_role;
