@@ -1,0 +1,100 @@
+'use client';
+
+import { useState } from 'react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { createClient } from '@/lib/supabase/client';
+import { maybePromoteTeacher } from '@/lib/actions';
+
+/**
+ * Login separado do professor: usa a mesma autenticação, mas só deixa
+ * entrar quem tem papel de professor. Alunos são barrados aqui.
+ */
+export default function TeacherLoginPage() {
+  const router = useRouter();
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError('');
+    setLoading(true);
+    const supabase = createClient();
+    const { error: err } = await supabase.auth.signInWithPassword({ email, password });
+    if (err) {
+      setLoading(false);
+      setError('E-mail ou senha inválidos.');
+      return;
+    }
+    await maybePromoteTeacher();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    if (!user) {
+      setLoading(false);
+      setError('Não consegui confirmar seu login. Tente de novo.');
+      return;
+    }
+    const { data: profile } = await supabase.from('profiles').select('role').eq('id', user.id).single();
+    setLoading(false);
+    if ((profile as { role: string } | null)?.role !== 'teacher') {
+      await supabase.auth.signOut();
+      setError(
+        'Esta conta é de aluno, não de professor. Para virar professor, rode o comando SQL do passo 4 do README (ou configure TEACHER_EMAIL + service_role) e tente de novo.',
+      );
+      return;
+    }
+    router.push('/professor');
+    router.refresh();
+  };
+
+  return (
+    <main className="mx-auto flex min-h-screen w-full max-w-md flex-col justify-center px-4 py-10">
+      <p className="text-center text-4xl">👨‍🏫</p>
+      <h1 className="mt-2 text-center text-3xl font-extrabold">Entrar — professor</h1>
+      <p className="mt-1 text-center text-stone-600">
+        Acesso ao Teacher Studio: alunos, gravações, validações e áudios de referência.
+      </p>
+      <form onSubmit={submit} className="mt-6 flex flex-col gap-3">
+        <label className="text-sm font-bold text-stone-700">
+          E-mail
+          <input
+            type="email"
+            required
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            className="mt-1 w-full rounded-xl border border-stone-300 p-3 font-normal"
+            placeholder="professor@exemplo.com"
+          />
+        </label>
+        <label className="text-sm font-bold text-stone-700">
+          Senha
+          <input
+            type="password"
+            required
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            className="mt-1 w-full rounded-xl border border-stone-300 p-3 font-normal"
+            placeholder="Sua senha"
+          />
+        </label>
+        {error && <p className="text-sm font-bold text-red-600">{error}</p>}
+        <button
+          type="submit"
+          disabled={loading}
+          className="rounded-xl bg-stone-900 px-5 py-3 font-extrabold text-white hover:bg-stone-700 disabled:opacity-50"
+        >
+          {loading ? 'Entrando…' : 'Entrar no Teacher Studio'}
+        </button>
+      </form>
+      <p className="mt-4 text-center text-sm text-stone-600">
+        É aluno?{' '}
+        <Link href="/login" className="font-bold text-leaf-dark underline">
+          Entrar como aluno
+        </Link>
+      </p>
+    </main>
+  );
+}
