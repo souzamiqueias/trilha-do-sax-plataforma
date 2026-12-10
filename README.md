@@ -177,11 +177,12 @@ trilha-do-sax-plataforma/
 │   │   ├── mundo/[id]/page.tsx    # Mundo e suas lições
 │   │   └── pratica/page.tsx       # Prática livre (metrônomo + registro)
 │   └── professor/
-│       ├── layout.tsx      # Guarda de login do professor
-│       ├── page.tsx        # Teacher Studio (lista de alunos)
-│       ├── aluno/[id]/page.tsx    # Perfil do aluno (observações, resumo)
-│       ├── audios/page.tsx        # Áudios e vídeos de referência
-│       └── entrar/page.tsx        # Login do professor
+│       ├── entrar/page.tsx        # Login do professor (FORA do guarda — ver layout da área)
+│       └── (area)/               # Grupo de rotas: páginas logadas do professor
+│           ├── layout.tsx      # Guarda de login do professor
+│           ├── page.tsx        # Teacher Studio (lista de alunos)
+│           ├── aluno/[id]/page.tsx    # Perfil do aluno (observações, resumo)
+│           └── audios/page.tsx        # Áudios e vídeos de referência
 ├── components/             # Componentes de interface
 │   ├── ui.tsx              # Card, ProgressBar, SectionTitle, LevelBadge
 │   ├── PasswordField.tsx   # Campo de senha com Mostrar/Ocultar

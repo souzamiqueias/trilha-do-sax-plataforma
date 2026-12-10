@@ -5,6 +5,13 @@ import SignOutButton from '@/components/SignOutButton';
 import { SetupNotice } from '@/components/ui';
 
 // Área logada: a página lê a sessão (cookies) e não pode ser pré-renderizada.
+//
+// ATENÇÃO: este layout fica dentro do grupo de rotas (area) de propósito.
+// A página de login do professor (/professor/entrar) NÃO pode ficar aqui
+// dentro: o guarda redireciona quem não está logado para /professor/entrar
+// e, se a própria página de login estivesse sob o guarda, o redirecionamento
+// apontaria para ela mesma — a rota renderizava em branco (confirmado
+// 2026-12-10). Login fica fora do guarda; só as páginas logadas ficam aqui.
 export const instant = false;
 
 export default async function ProfessorLayout({ children }: { children: React.ReactNode }) {
