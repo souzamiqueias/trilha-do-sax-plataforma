@@ -276,6 +276,16 @@ correto da descida; oitava como meta, não obrigação; mini-melodia original
   pausado até o próximo ciclo**. Para um piloto com poucos alunos, sobra — mas evite
   deploys de produção a toda hora: agrupe as mudanças e use os previews de deploy para
   testar (previews não custam créditos).
+- **Backup do banco:** toda semana, aos domingos por volta das 20:00, roda
+  automaticamente o script `goals/saxophone-teaching-method-and-app/hidden_files/backup-supabase.py`
+  (cron `trilha-do-sax-weekly-backup`), que exporta via API as 13 tabelas, os
+  usuários do Auth e os arquivos dos buckets para
+  `hidden_files/backups/<data>/`, mantendo os 4 backups mais recentes. O
+  `pg_dump` direto não funciona na máquina onde o backup roda (o proxy de
+  saída só permite HTTP/HTTPS), por isso o backup é via API; o esquema vem
+  da migration versionada neste repositório. Para restaurar: projeto novo +
+  rodar a migration + reinserir os dados dos JSONs + reenviar os arquivos.
+  Para rodar manualmente: `python3 backup-supabase.py` (usa a data de hoje).
 - **Limpeza de gravações órfãs:** a política do Storage só deixa o aluno ter 5 arquivos
   enviados sem envio da missão, mas arquivos órfãos podem sobrar quando um envio é
   recusado. Para limpar, rode no SQL Editor (o professor, com a chave service_role,
