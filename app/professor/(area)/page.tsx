@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { createClient } from '@/lib/supabase/server';
 import { getStudentState } from '@/lib/progress';
 import { ALL_LESSONS } from '@/lib/content';
-import { Card, LevelBadge, SectionTitle } from '@/components/ui';
+import { Card, LevelBadge } from '@/components/ui';
 
 export default async function ProfessorHome() {
   const supabase = await createClient();
@@ -30,10 +30,6 @@ export default async function ProfessorHome() {
     <div className="flex flex-col gap-4">
       <div>
         <h1 className="text-2xl font-extrabold">Seus alunos</h1>
-        <p className="text-muted">
-          Trilha individual por aluno: o que cada um praticou, onde está travando, o que precisa de reforço
-          e o que ensinar na próxima aula.
-        </p>
       </div>
 
       {rows.length === 0 && (
@@ -69,7 +65,7 @@ export default async function ProfessorHome() {
                 </div>
                 <div className="flex items-center gap-2">
                   {pending > 0 && (
-                    <span className="rounded-full bg-honey/20 px-2 py-0.5 text-xs font-bold text-amber-800">
+                    <span className="rounded-full bg-honey/20 px-2 py-0.5 text-xs font-bold text-amber-300">
                       {pending} {pending === 1 ? 'gravação' : 'gravações'} aguardando
                     </span>
                   )}
@@ -82,10 +78,9 @@ export default async function ProfessorHome() {
         ))}
       </div>
 
-      <SectionTitle>Atalhos</SectionTitle>
       <div className="flex flex-wrap gap-2">
-        <Link href="/professor/audios" className="rounded-xl bg-surface px-4 py-3 font-extrabold text-white">
-          🎙️ Enviar áudio/vídeo de referência
+        <Link href="/professor/audios" className="rounded-xl bg-plum px-4 py-3 font-extrabold text-white hover:bg-plum-dark">
+          🎙️ Áudios de referência
         </Link>
       </div>
     </div>

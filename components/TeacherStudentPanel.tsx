@@ -31,9 +31,20 @@ export interface PanelLesson {
   unlocked: boolean;
 }
 
+/** Chaves internas de dificuldade (lib/actions) em linguagem do professor. */
+const DIFFICULTY_LABELS: Record<string, string> = {
+  respiracao: 'Respiração',
+  'do-grave': 'Dó grave',
+  'troca-do-si': 'Troca Dó–Si',
+  oitava: 'Oitava',
+  'escala-do': 'Escala de Dó',
+  seminima: 'Semínima',
+  minima: 'Mínima',
+  'mini-melodia': 'Mini-melodia',
+};
+
 export default function TeacherStudentPanel({
   studentId,
-  studentName,
   lessons,
   recordings,
   notes,
@@ -41,7 +52,6 @@ export default function TeacherStudentPanel({
   difficulties,
 }: {
   studentId: string;
-  studentName: string;
   lessons: PanelLesson[];
   recordings: PanelRecording[];
   notes: { id: string; kind: string; content: string; createdAt: string }[];
@@ -104,7 +114,7 @@ export default function TeacherStudentPanel({
                 </div>
               )}
               {r.teacherFeedback && (
-                <p className="mt-2 text-sm text-amber-800">Seu retorno: {r.teacherFeedback}</p>
+                <p className="mt-2 text-sm text-amber-300">Seu retorno: {r.teacherFeedback}</p>
               )}
               <div className="mt-3 flex flex-wrap gap-2">
                 <button
@@ -146,9 +156,9 @@ export default function TeacherStudentPanel({
         </div>
       </section>
 
-      {/* Lições: validação e liberação */}
+      {/* Lições: uma ação por linha, só a que faz sentido no estado atual */}
       <section>
-        <h2 className="mb-3 text-lg font-extrabold">📚 Lições — validar domínio e liberar</h2>
+        <h2 className="mb-3 text-lg font-extrabold">📚 Lições</h2>
         <div className="flex flex-col gap-2">
           {lessons.map((l) => (
             <div key={l.id} className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-line bg-surface p-3">
@@ -159,22 +169,23 @@ export default function TeacherStudentPanel({
                 <LevelBadge level={l.level} />
                 {!l.unlocked && <span className="text-xs font-bold text-muted">🔒 bloqueada</span>}
               </div>
-              <div className="flex gap-2">
+              {l.level === 'ouro' ? null : l.unlocked ? (
                 <button
                   onClick={() => run(`val-${l.id}`, () => validateMastery(studentId, l.id), 'Domínio validado (Ouro).')}
-                  disabled={busy === `val-${l.id}` || l.level === 'ouro'}
-                  className="rounded-xl bg-yellow-500 px-3 py-2 text-sm font-extrabold text-white hover:bg-yellow-600 disabled:opacity-50"
+                  disabled={busy === `val-${l.id}`}
+                  className="rounded-xl bg-gold px-3 py-2 text-sm font-extrabold text-night hover:opacity-90 disabled:opacity-50"
                 >
-                  🥇 Validar domínio (Ouro)
+                  🥇 Validar Ouro
                 </button>
+              ) : (
                 <button
                   onClick={() => run(`un-${l.id}`, () => manualUnlock(studentId, l.id), 'Lição liberada manualmente.')}
-                  disabled={busy === `un-${l.id}` || l.unlocked}
-                  className="rounded-xl bg-plum px-3 py-2 text-sm font-extrabold text-white hover:bg-white/10 disabled:opacity-50"
+                  disabled={busy === `un-${l.id}`}
+                  className="rounded-xl bg-white/5 px-3 py-2 text-sm font-extrabold text-muted hover:bg-white/10 hover:text-ink disabled:opacity-50"
                 >
-                  🔓 Liberar manualmente
+                  🔓 Liberar
                 </button>
-              </div>
+              )}
             </div>
           ))}
         </div>
@@ -183,10 +194,11 @@ export default function TeacherStudentPanel({
       {/* Dificuldades e recomendações */}
       {(difficulties.length > 0 || recommendations.length > 0) && (
         <section>
-          <h2 className="mb-3 text-lg font-extrabold">💡 Dificuldades e reforços sugeridos</h2>
+          <h2 className="mb-3 text-lg font-extrabold">💡 Dificuldades e reforços</h2>
           {difficulties.length > 0 && (
             <p className="mb-2 text-sm text-ink">
-              Dificuldades repetidas: {difficulties.map((d) => `${d.key} (${d.count}x)`).join(', ')}.
+              Dificuldades repetidas:{' '}
+              {difficulties.map((d) => `${DIFFICULTY_LABELS[d.key] ?? d.key} (${d.count}x)`).join(', ')}.
             </p>
           )}
           {recommendations.map((r) => (
@@ -200,11 +212,11 @@ export default function TeacherStudentPanel({
 
       {/* Observação rápida */}
       <section>
-        <h2 className="mb-3 text-lg font-extrabold">📝 Observação rápida (durante a aula)</h2>
+        <h2 className="mb-3 text-lg font-extrabold">📝 Observação</h2>
         <textarea
           value={observation}
           onChange={(e) => setObservation(e.target.value)}
-          placeholder="Ex.: embocadura melhorou; Dó grave ainda falha quando o ar acaba; trouxe a música que ela citou na Aula 1."
+          placeholder="Ex.: embocadura melhorou; Dó grave ainda falha quando o ar acaba."
           className="w-full rounded-xl border border-line p-3 text-sm"
           rows={3}
         />
@@ -214,7 +226,7 @@ export default function TeacherStudentPanel({
             setObservation('');
           }}
           disabled={busy === 'obs' || !observation.trim()}
-          className="mt-2 rounded-xl bg-surface px-4 py-2 font-extrabold text-white disabled:opacity-50"
+          className="mt-2 rounded-xl bg-plum px-4 py-2 font-extrabold text-white hover:bg-plum-dark disabled:opacity-50"
         >
           Salvar observação
         </button>
@@ -241,9 +253,6 @@ export default function TeacherStudentPanel({
           </button>
         ) : (
           <>
-            <p className="mb-2 text-sm text-muted">
-              Rascunho gerado a partir da atividade real do aluno — edite antes de salvar.
-            </p>
             <textarea
               value={summaryDraft}
               onChange={(e) => setSummaryDraft(e.target.value)}
@@ -290,10 +299,6 @@ export default function TeacherStudentPanel({
       </section>
 
       {msg && <p className="rounded-xl bg-plum/20 p-3 text-sm font-bold text-green-300">{msg}</p>}
-      <p className="text-xs text-muted">
-        Aluno: {studentName} · O Ouro de cada lição só é dado com a sua validação — o app nunca valida
-        domínio sozinho.
-      </p>
     </div>
   );
 }

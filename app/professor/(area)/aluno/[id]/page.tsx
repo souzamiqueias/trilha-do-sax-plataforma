@@ -4,7 +4,6 @@ import { createClient } from '@/lib/supabase/server';
 import { getStudentState, isLessonUnlocked } from '@/lib/progress';
 import { ALL_LESSONS, getMission } from '@/lib/content';
 import TeacherStudentPanel, { type PanelLesson, type PanelRecording } from '@/components/TeacherStudentPanel';
-import { Card, SectionTitle } from '@/components/ui';
 
 export default async function ProfessorAlunoPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -96,33 +95,8 @@ export default async function ProfessorAlunoPage({ params }: { params: Promise<{
         </p>
       </div>
 
-      {state && (
-        <Card>
-          <SectionTitle>Progresso por lição</SectionTitle>
-          <div className="flex flex-wrap gap-2">
-            {lessons.map((l) => (
-              <span
-                key={l.id}
-                className={`rounded-full px-3 py-1 text-xs font-bold ${
-                  l.level === 'ouro'
-                    ? 'bg-yellow-100 text-yellow-800'
-                    : l.level === 'prata'
-                      ? 'bg-slate-200 text-slate-800'
-                      : l.level === 'bronze'
-                        ? 'bg-amber-100 text-amber-800'
-                        : 'bg-white/5 text-muted'
-                }`}
-              >
-                Aula {l.number}: {l.level ?? 'não iniciada'}
-              </span>
-            ))}
-          </div>
-        </Card>
-      )}
-
       <TeacherStudentPanel
         studentId={id}
-        studentName={student.name || student.email}
         lessons={lessons}
         recordings={recordings}
         notes={notes}
