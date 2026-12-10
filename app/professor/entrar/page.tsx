@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 import { maybePromoteTeacher } from '@/lib/actions';
+import PasswordField from '@/components/PasswordField';
 
 /**
  * Login separado do professor: usa a mesma autenticação, mas só deixa
@@ -69,17 +70,18 @@ export default function TeacherLoginPage() {
             placeholder="professor@exemplo.com"
           />
         </label>
-        <label className="text-sm font-bold text-stone-700">
-          Senha
-          <input
-            type="password"
-            required
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className="mt-1 w-full rounded-xl border border-stone-300 p-3 font-normal"
-            placeholder="Sua senha"
-          />
-        </label>
+        <PasswordField
+          label="Senha"
+          value={password}
+          onChange={setPassword}
+          placeholder="Sua senha"
+          autoComplete="current-password"
+        />
+        <p className="text-right text-sm">
+          <Link href="/recuperar-senha" className="font-bold text-leaf-dark underline">
+            Esqueci a senha
+          </Link>
+        </p>
         {error && <p className="text-sm font-bold text-red-600">{error}</p>}
         <button
           type="submit"

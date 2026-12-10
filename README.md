@@ -164,8 +164,10 @@ trilha-do-sax-plataforma/
 │   ├── layout.tsx          # Layout raiz
 │   ├── globals.css         # Estilos globais (Tailwind)
 │   ├── favicon.ico
-│   ├── login/page.tsx      # Login do aluno
+│   ├── login/page.tsx      # Login do aluno (com Mostrar senha e Esqueci a senha)
 │   ├── cadastro/page.tsx   # Cadastro do aluno (escolhe alto/tenor)
+│   ├── recuperar-senha/page.tsx  # Pede o link de recuperação por e-mail
+│   ├── redefinir-senha/page.tsx  # Cria a senha nova (link do e-mail, vale 1h)
 │   ├── aluno/
 │   │   ├── layout.tsx      # Guarda de login da área do aluno
 │   │   ├── page.tsx        # Trilha (mundos, XP, sequência, recomendações)
@@ -182,6 +184,7 @@ trilha-do-sax-plataforma/
 │       └── entrar/page.tsx        # Login do professor
 ├── components/             # Componentes de interface
 │   ├── ui.tsx              # Card, ProgressBar, SectionTitle, LevelBadge
+│   ├── PasswordField.tsx   # Campo de senha com Mostrar/Ocultar
 │   ├── MissionRunner.tsx   # Executa uma missão (Ouvir → Praticar → Check)
 │   ├── ReferencePlayer.tsx # Player de referência (sintetizado ou gravação)
 │   ├── Metronome.tsx       # Metrônomo com lookahead
@@ -270,6 +273,9 @@ correto da descida; oitava como meta, não obrigação; mini-melodia original
   Authentication → Rate Limits). Sem ele, com a confirmação de e-mail ligada, o aluno
   nem recebe o e-mail de confirmação. Para testes controlados, desligar a confirmação
   (passo 5) resolve; para abrir a alunos reais, o SMTP próprio é obrigatório.
+  **Recuperação de senha:** o link do e-mail leva para `/redefinir-senha` — esse
+  endereço precisa estar na lista de Redirect URLs permitidas em Authentication → URL
+  Configuration, senão o Supabase ignora o destino e o link não abre a página certa.
 - **Netlify gratuito — créditos:** o plano gratuito tem **300 créditos por mês** (limite
   rígido, sem compra de créditos extras). Cada deploy de produção custa 15 créditos e
   cada GB de transferência custa 20 créditos; **quando os créditos acabam, o site é

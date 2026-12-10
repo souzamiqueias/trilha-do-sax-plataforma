@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 import type { Instrument } from '@/lib/types';
+import PasswordField from '@/components/PasswordField';
 
 export default function SignupPage() {
   const router = useRouter();
@@ -73,18 +74,14 @@ export default function SignupPage() {
             placeholder="voce@exemplo.com"
           />
         </label>
-        <label className="text-sm font-bold text-stone-700">
-          Senha (mínimo 6 caracteres)
-          <input
-            type="password"
-            required
-            minLength={6}
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className="mt-1 w-full rounded-xl border border-stone-300 p-3 font-normal"
-            placeholder="Crie uma senha"
-          />
-        </label>
+        <PasswordField
+          label="Senha (mínimo 6 caracteres)"
+          value={password}
+          onChange={setPassword}
+          placeholder="Crie uma senha"
+          minLength={6}
+          autoComplete="new-password"
+        />
         <fieldset>
           <legend className="text-sm font-bold text-stone-700">Qual é o sax?</legend>
           <div className="mt-1 flex gap-2">
