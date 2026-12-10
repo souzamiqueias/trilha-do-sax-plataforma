@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { audioEngine } from '@/lib/audio/engine';
-import { concertNoteName } from '@/lib/audio/notes';
 import type { Instrument } from '@/lib/types';
 
 /**
@@ -81,9 +80,7 @@ export default function SustainExercise({
         Sustentar o {note} por {beats} tempos ({bpm} bpm)
       </p>
       <p className="mb-3 text-sm text-muted">
-        Inspire pela boca, de preferência pelos cantos, e segure o som sem deixar falhar.
-        A barra enche enquanto o som dura — ela é o seu ar.
-        {` (Soa ${concertNoteName(note, octave, instrument)} no ${instrument === 'alto' ? 'alto' : 'tenor'}.)`}
+        Inspire pela boca e segure o som sem falhar.
       </p>
       <div className="mb-2 h-8 w-full overflow-hidden rounded-full bg-white/10">
         <div

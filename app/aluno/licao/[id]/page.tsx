@@ -42,23 +42,13 @@ export default async function LicaoPage({ params }: { params: Promise<{ id: stri
           <LevelBadge level={level ?? null} />
         </div>
         <p className="mt-1 text-muted">{lesson.objective}</p>
-        <p className="mt-1 text-xs text-muted">Fontes: {lesson.source}</p>
       </div>
 
       {!unlocked && (
         <Notice>
-          Esta lição está bloqueada. Conclua a lição anterior até Prata (quiz aprovado com 70% ou mais + gravação enviada) ou
-          peça ao professor para liberar manualmente.
+          Bloqueada — conclua a lição anterior até Prata ou peça ao professor para liberar.
         </Notice>
       )}
-
-      <Card>
-        <SectionTitle>🏫 Na aula presencial</SectionTitle>
-        <p className="text-sm text-ink">{lesson.inPerson}</p>
-        <p className="mt-2 text-xs text-muted">
-          O app é o treino entre as aulas; a aula é onde o professor corrige som, embocadura e postura.
-        </p>
-      </Card>
 
       <div>
         <SectionTitle>🎯 Missões desta lição (5–10 min cada)</SectionTitle>
@@ -74,9 +64,7 @@ export default async function LicaoPage({ params }: { params: Promise<{ id: stri
                       {mission.reinforcement ? ' (reforço)' : ''}
                     </p>
                     <p className="text-sm text-muted">{mission.description}</p>
-                    <p className="mt-1 text-xs font-bold text-muted">
-                      +{mission.xp} XP · {mission.competencies.join(' · ')}
-                    </p>
+                    <p className="mt-1 text-xs font-bold text-muted">+{mission.xp} XP</p>
                   </div>
                   <span className="text-xl">{done ? '✅' : '○'}</span>
                 </div>

@@ -36,10 +36,7 @@ export default function FreePracticeForm({
       <SustainExercise note="Dó" octave={5} beats={4} bpm={60} instrument={instrument} />
       <div className="rounded-2xl border border-line bg-surface p-4">
         <p className="mb-1 font-extrabold text-ink">Registrar a prática livre de hoje</p>
-        <p className="mb-3 text-sm text-muted">
-          A prática livre é repetição do que a aula já ensinou (notas longas, oitava, escalas, melodia) —
-          não é conteúdo novo. Hoje você já praticou {minutesToday} min. Os minutos zeram a cada novo dia.
-        </p>
+        <p className="mb-3 text-sm text-muted">Hoje você já praticou {minutesToday} min.</p>
         <label className="mb-3 block text-sm font-bold text-ink">
           Quantos minutos você praticou?
           <input
@@ -60,7 +57,7 @@ export default function FreePracticeForm({
         </button>
         {saved && (
           <p className="mt-2 text-sm font-bold text-green-400">
-            ✅ Registrado! {xp > 0 ? `+${xp} XP (recompensa diária de prática livre).` : 'A recompensa diária de 10 XP já foi dada hoje — vale 1x por dia corrido.'}
+            ✅ Registrado! {xp > 0 ? `+${xp} XP.` : 'A recompensa de hoje já foi dada.'}
           </p>
         )}
         <p className="mt-2 text-xs text-muted">XP hoje: {xpToday} · Meta diária: 60 XP.</p>

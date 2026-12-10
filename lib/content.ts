@@ -14,35 +14,35 @@ export const COMPETENCIES: Competency[] = [
     id: 'som_tecnica',
     name: 'Som e técnica',
     description:
-      'Embocadura, respiração, dedilhado e som estável. Base de tudo — sem som, não há música.',
+      'Embocadura, respiração, dedilhado e som estável.',
   },
   {
     id: 'leitura',
     name: 'Leitura musical',
     description:
-      'Identificar as notas, ler figuras e pausas, cantar antes de tocar (Bona).',
+      'Identificar as notas, ler figuras e pausas, cantar antes de tocar.',
   },
   {
     id: 'ritmo',
     name: 'Ritmo',
     description:
-      'Figuras rítmicas, pausas e solfejo falado (Pozzoli). Todo ritmo novo é falado antes de tocado.',
+      'Figuras rítmicas, pausas e solfejo falado.',
   },
   {
     id: 'percepcao',
     name: 'Percepção auditiva',
-    description: 'Ouvir a referência, reconhecer as notas e cantar a melodia antes de tocar.',
+    description: 'Ouvir a referência e reconhecer as notas.',
   },
   {
     id: 'repertorio',
     name: 'Repertório',
-    description: 'Melodias e músicas completas, do início ao fim, sem parar.',
+    description: 'Melodias completas, do início ao fim.',
     requires: ['leitura', 'ritmo'],
   },
   {
     id: 'interpretacao',
     name: 'Interpretação',
-    description: 'Dinâmica, fraseado e expressão — onde respirar, onde apoiar.',
+    description: 'Dinâmica, fraseado e expressão.',
     requires: ['som_tecnica', 'repertorio'],
   },
 ];
@@ -66,7 +66,7 @@ const L1: Lesson = {
       xp: 20,
       competencies: ['percepcao'],
       description:
-        'Ouça a nota Dó — a primeira nota do método. Ela vale 4 tempos (semibreve) e depois vem uma pausa de 4 tempos. Repare: o som que você ouve é o do seu instrumento (alto ou tenor).',
+        'Ouça o Dó, a primeira nota: 4 tempos de som e 4 de pausa.',
       sequence: [
         { type: 'note', note: 'Dó', octave: 5, beats: 4 },
         { type: 'rest', beats: 4 },
@@ -81,7 +81,7 @@ const L1: Lesson = {
       xp: 20,
       competencies: ['som_tecnica'],
       description:
-        'Mão na parte de baixo do tronco, nas costelas. Inspire pela boca, de preferência pelos cantos — como um bocejo rápido — e sinta as costelas abrirem para os lados e para baixo. Os ombros ficam parados: isso é uma orientação para te ajudar, não uma regra absoluta — o importante é o ar entrar fundo e sair contínuo, como se você soprasse uma vela sem apagar.',
+        'Inspire pela boca, pelos cantos, como um bocejo rápido — e sinta as costelas abrirem. Ombros parados.',
       sustain: { note: 'Dó', octave: 5, beats: 4, bpm: 60 },
       steps: [
         'Inspire pela boca, de preferência pelos cantos, como um bocejo rápido',
@@ -99,7 +99,7 @@ const L1: Lesson = {
       xp: 20,
       competencies: ['som_tecnica', 'percepcao'],
       description:
-        'Cada nota tem um dedilhado próprio. Repara: do Dó para o Si é uma troca (sai o médio, entra o indicador) — não é só acrescentar dedo. Assista à animação e depois faça no instrumento, 4 tempos por nota.',
+        'Do Dó para o Si é uma troca de dedo, não só acrescentar. Faça no instrumento, 4 tempos por nota.',
       fingeringNotes: [
         { note: 'Dó', octave: 5 },
         { note: 'Si', octave: 4 },
@@ -119,7 +119,7 @@ const L1: Lesson = {
       xp: 20,
       competencies: ['som_tecnica'],
       description:
-        'Toque a oitava completa (Dó grave ao Dó médio), 4 tempos tocados e 4 de pausa por nota. Grave, ouça a sua gravação e avalie com sinceridade — a gravação é para você se ouvir e para o professor ouvir depois. O app não avalia afinação ou ritmo: quem valida o domínio é o professor.',
+        'Toque a oitava completa, 4 tempos por nota com 4 de pausa. Grave e avalie com sinceridade.',
       sequence: [
         { type: 'note', note: 'Dó', octave: 4, beats: 4 },
         { type: 'rest', beats: 4 },
@@ -154,7 +154,7 @@ const L1: Lesson = {
       xp: 20,
       competencies: ['ritmo', 'leitura'],
       description:
-        'Quiz de correção automática. Você pode refazer quantas vezes quiser — nada fica bloqueado depois de passar.',
+        'Quiz — precisa de 70% para passar.',
       quiz: [
         {
           id: 'q1',
@@ -176,7 +176,7 @@ const L1: Lesson = {
           answer: 1,
           topic: 'respiracao',
           explanation:
-            'Inspira-se pela boca, de preferência pelos cantos, como um bocejo rápido — inspiração ampla e rápida, sentindo a parte de baixo do tronco e as costelas expandirem.',
+            'Inspira-se pela boca, pelos cantos, como um bocejo rápido.',
         },
         {
           id: 'q3',
@@ -229,7 +229,7 @@ const L1: Lesson = {
       xp: 20,
       competencies: ['repertorio', 'percepcao'],
       description:
-        'A mini-melodia é uma composição didática criada para este método (original [O] — princípio inspirado em Bona, graus conjuntos, mas não é um exercício do Bona). Ouça a referência, toque junto e depois grave sozinho. Quatro compassos, quatro notas: isso é uma música.',
+        'Ouça a referência, toque junto e grave sozinho. Quatro compassos, quatro notas.',
       sequence: [
         { type: 'note', note: 'Dó', octave: 5, beats: 2 },
         { type: 'note', note: 'Si', octave: 4, beats: 2 },
@@ -269,12 +269,12 @@ const L2: Lesson = {
       xp: 20,
       competencies: ['ritmo'],
       description:
-        'Bata palmas junto com o metrônomo: 4 tempos de som e 4 tempos de silêncio. A pausa também é música — ela é o lugar de respirar.',
+        'Palmas com o metrônomo: 4 tempos de som, 4 de silêncio.',
       clap: {
         beatsPerBar: 4,
         bars: 2,
         bpm: 60,
-        description: 'Palmas nos 4 primeiros tempos de cada compasso; silêncio nos 4 seguintes.',
+        description: 'Palmas nos 4 primeiros tempos; silêncio nos 4 seguintes.',
         clapBeats: [true, true, true, true, false, false, false, false],
       },
     },
@@ -286,7 +286,7 @@ const L2: Lesson = {
       xp: 20,
       competencies: ['percepcao', 'som_tecnica'],
       description:
-        'As notas agudas usam a chave de oitava (polegar esquerdo). Ouça a referência: Ré, Mi e Fá acima do Dó médio, 4 tempos cada, com pausa.',
+        'Ré, Mi e Fá agudos com a chave de oitava. Ouça a referência.',
       sequence: [
         { type: 'note', note: 'Ré', octave: 5, beats: 4 },
         { type: 'rest', beats: 4 },
@@ -305,7 +305,7 @@ const L2: Lesson = {
       xp: 20,
       competencies: ['som_tecnica'],
       description:
-        'Toque a oitava e depois suba para Ré, Mi e Fá. Grave, ouça e avalie. Se as agudas não saírem, volte ao Dó médio e suba de novo, mais devagar.',
+        'Toque a oitava e suba para Ré, Mi e Fá. Grave e avalie. Se as agudas não saírem, volte ao Dó e suba mais devagar.',
       recordPrompt: 'Toque a oitava (Dó grave ao Dó médio) e depois Ré, Mi e Fá agudos, 4 tempos cada.',
       recordCriteria: [
         { id: 'som-estavel', label: 'Som estável por 4 tempos nas notas da oitava?', difficultyKey: 'oitava' },
@@ -319,7 +319,7 @@ const L2: Lesson = {
       kind: 'quiz',
       xp: 20,
       competencies: ['leitura', 'ritmo'],
-      description: 'Quiz de correção automática — pode refazer quantas vezes quiser.',
+      description: 'Quiz — precisa de 70% para passar.',
       quiz: [
         {
           id: 'q1',
@@ -353,7 +353,7 @@ const L2: Lesson = {
           ],
           answer: 1,
           topic: 'semibreve',
-          explanation: 'Todo ritmo novo é primeiro falado (solfejo parlato) e só depois tocado — isso separa a dificuldade rítmica da técnica (Pozzoli).',
+          explanation: 'Todo ritmo novo é primeiro falado e só depois tocado.',
         },
       ],
     },
@@ -384,7 +384,7 @@ const L3: Lesson = {
         beatsPerBar: 4,
         bars: 2,
         bpm: 60,
-        description: 'Um "tá" (e uma palma) por tempo, 8 tempos seguidos.',
+        description: 'Um "tá" e uma palma por tempo.',
         clapBeats: [true, true, true, true, true, true, true, true],
       },
     },
@@ -396,7 +396,7 @@ const L3: Lesson = {
       xp: 20,
       competencies: ['leitura', 'percepcao'],
       description:
-        'Ouça a frase e depois toque junto. São 4 compassos em 4/4, uma nota por tempo — leia, fale o ritmo e só então toque.',
+        'Ouça a frase e toque junto: 4 compassos, uma nota por tempo.',
       sequence: [
         { type: 'note', note: 'Dó', octave: 5, beats: 1 },
         { type: 'note', note: 'Ré', octave: 5, beats: 1 },
@@ -424,7 +424,7 @@ const L3: Lesson = {
       kind: 'quiz',
       xp: 20,
       competencies: ['ritmo', 'leitura'],
-      description: 'Quiz de correção automática — pode refazer quantas vezes quiser.',
+      description: 'Quiz — precisa de 70% para passar.',
       quiz: [
         {
           id: 'q1',
@@ -460,7 +460,7 @@ const L3: Lesson = {
       xp: 20,
       competencies: ['som_tecnica', 'ritmo'],
       description:
-        'Toque a frase de 4 compassos em semínimas. Grave, ouça e avalie: o ritmo saiu no tempo?',
+        'Toque a frase de 4 compassos. Grave e avalie o ritmo.',
       sequence: [
         { type: 'note', note: 'Dó', octave: 5, beats: 1 },
         { type: 'note', note: 'Ré', octave: 5, beats: 1 },
@@ -495,7 +495,7 @@ const L3: Lesson = {
       reinforcement: true,
       competencies: ['ritmo'],
       description:
-        'Missão de reforço (repetição espaçada): volte ao conteúdo das aulas 1–3 e marque o que você praticou.',
+        'Reforço: volte às aulas 1–3 e marque o que praticou.',
       steps: [
         'Tocar a oitava com pausas de semibreve (4 tempos)',
         'Falar o ritmo da frase da Aula 3 antes de tocar',
@@ -525,7 +525,7 @@ const L4: Lesson = {
       xp: 20,
       competencies: ['percepcao', 'leitura'],
       description:
-        'Ouça a escala subindo e descendo em mínimas (2 tempos por nota). São 8 notas: Dó–Ré–Mi–Fá–Sol–Lá–Si–Dó.',
+        'Ouça a escala subindo e descendo em mínimas. São 8 notas.',
       sequence: [
         { type: 'note', note: 'Dó', octave: 4, beats: 2 },
         { type: 'note', note: 'Ré', octave: 4, beats: 2 },
@@ -553,7 +553,7 @@ const L4: Lesson = {
       xp: 20,
       competencies: ['percepcao'],
       description:
-        'Toda nota nova é primeiro cantada antes de ser tocada (Bona). Cante a escala com o nome das notas — isso constrói ouvido e leitura, não só memória de dedos.',
+        'Cante a escala com o nome das notas antes de tocar.',
       steps: [
         'Cantar a escala de Dó maior com o nome das notas, devagar',
         'Cantar de novo, agora batendo o pulso com o pé',
@@ -569,7 +569,7 @@ const L4: Lesson = {
       xp: 20,
       competencies: ['som_tecnica'],
       description:
-        'Toque a escala completa em semibreves e depois em mínimas. Grave, ouça e avalie.',
+        'Toque a escala completa. Grave e avalie.',
       recordPrompt: 'Toque a escala de Dó maior (1 oitava) subindo e descendo, primeiro em semibreves, depois em mínimas.',
       recordCriteria: [
         { id: 'som-limpo', label: 'O som saiu limpo, sem falhar?', difficultyKey: 'respiracao' },
@@ -583,7 +583,7 @@ const L4: Lesson = {
       kind: 'quiz',
       xp: 20,
       competencies: ['leitura'],
-      description: 'Quiz de correção automática — pode refazer quantas vezes quiser.',
+      description: 'Quiz — precisa de 70% para passar.',
       quiz: [
         {
           id: 'q1',
@@ -618,7 +618,7 @@ const L4: Lesson = {
           answer: 1,
           topic: 'escala-do',
           explanation:
-            'Cantar antes de tocar internaliza o intervalo e constrói ouvido relativo e leitura — não só memória de dedos.',
+            'Cantar antes de tocar constrói ouvido e leitura.',
         },
       ],
     },
@@ -672,12 +672,12 @@ const L5: Lesson = {
       xp: 20,
       competencies: ['ritmo'],
       description:
-        'Bata palmas 2 tempos e fique em silêncio 2 tempos. A pausa de mínima é o lugar de respirar — respirar no lugar certo.',
+        'Palmas 2 tempos, silêncio 2 tempos.',
       clap: {
         beatsPerBar: 4,
         bars: 2,
         bpm: 60,
-        description: 'Palmas nos tempos 1–2; silêncio (respiração) nos tempos 3–4.',
+        description: 'Palmas nos tempos 1–2; silêncio nos 3–4.',
         clapBeats: [true, true, false, false, true, true, false, false],
       },
     },
@@ -689,7 +689,7 @@ const L5: Lesson = {
       xp: 20,
       competencies: ['som_tecnica', 'ritmo'],
       description:
-        'Toque a melodia da aula 3 vezes. Grave a última, ouça e avalie: as mínimas duraram 2 tempos?',
+        'Toque a melodia 3 vezes. Grave a última e avalie.',
       recordPrompt: 'Toque a melodia de 8 compassos (mínimas e semínimas) 3 vezes; grave a última.',
       recordCriteria: [
         { id: 'ritmo', label: 'As mínimas duraram 2 tempos e as semínimas 1?', difficultyKey: 'minima' },
@@ -703,7 +703,7 @@ const L5: Lesson = {
       kind: 'quiz',
       xp: 20,
       competencies: ['ritmo', 'leitura'],
-      description: 'Quiz de correção automática — pode refazer quantas vezes quiser.',
+      description: 'Quiz — precisa de 70% para passar.',
       quiz: [
         {
           id: 'q1',
@@ -745,7 +745,7 @@ const L6: Lesson = {
   number: 6,
   title: 'Revisão e check',
   objective:
-    'Juntar tudo do Mundo 1: escala de Dó maior + leitura de 8 compassos. Critério de avanço para o Módulo 2.',
+    'Juntar tudo do Mundo 1: escala de Dó maior + leitura de 8 compassos.',
   source: 'Pozzoli I [R]; Klose [A]; Bona [A]',
   inPerson:
     'Aula presencial de revisão: escala de Dó maior e leitura de 8 compassos. O professor valida o domínio (Ouro) na aula.',
@@ -762,7 +762,7 @@ const L6: Lesson = {
       xp: 20,
       competencies: ['som_tecnica', 'leitura'],
       description:
-        'O check do Mundo 1: toque a escala de Dó maior sem erro e leia 8 compassos. Grave para o professor ouvir. O Ouro desta lição é validado pelo professor na aula.',
+        'Check do Mundo 1: escala sem erro + leitura de 8 compassos. Grave para o professor.',
       recordPrompt: 'Toque a escala de Dó maior (sem erro) e depois leia e toque 8 compassos com semínimas, mínimas e pausas.',
       recordCriteria: [
         { id: 'escala', label: 'A escala saiu sem erro?', difficultyKey: 'escala-do' },
@@ -777,7 +777,7 @@ const L6: Lesson = {
       xp: 20,
       competencies: ['ritmo', 'leitura'],
       description:
-        'Revisão geral do Mundo 1. Critério de avanço: ler e tocar 8 compassos em 4/4 com semínimas, mínimas e pausas, sem erro, 2 vezes seguidas; escala de Dó maior sem erro.',
+        'Quiz — precisa de 70% para passar.',
       quiz: [
         {
           id: 'q1',
@@ -804,7 +804,7 @@ const L6: Lesson = {
           answer: 1,
           topic: 'seminima',
           explanation:
-            'O avanço é por domínio, nunca por data: ler e tocar 8 compassos sem erro 2 vezes seguidas e a escala de Dó maior sem erro.',
+            'O avanço é por domínio: 8 compassos sem erro 2 vezes + escala sem erro.',
         },
         {
           id: 'q3',
@@ -830,7 +830,7 @@ const L6: Lesson = {
       reinforcement: true,
       competencies: ['ritmo', 'leitura'],
       description:
-        'Missão de reforço (repetição espaçada): revise o conteúdo dos Mundos 0 e 1 antes de seguir.',
+        'Reforço: revise os Mundos 0 e 1 antes de seguir.',
       steps: [
         'Tocar a oitava com pausas (4 tempos)',
         'Tocar a escala de Dó maior 2 vezes',
@@ -846,7 +846,7 @@ export const WORLDS: World[] = [
     id: 0,
     name: 'Mundo 0 — O primeiro som',
     description:
-      'Montagem, postura, respiração, embocadura, Dó do 3º espaço, oitava e mini-melodia. (Módulo 0 do plano)',
+      'Montagem, postura, respiração, embocadura, Dó do 3º espaço, oitava e mini-melodia.',
     level: 'iniciante',
     lessons: [L1, L2],
   },
@@ -854,7 +854,7 @@ export const WORLDS: World[] = [
     id: 1,
     name: 'Mundo 1 — Leitura rítmica e escala de Dó maior',
     description:
-      'Leitura rítmica com as notas conhecidas, semínima, mínima e a escala de Dó maior. (Módulo 1 do plano)',
+      'Leitura rítmica com as notas conhecidas, semínima, mínima e a escala de Dó maior.',
     level: 'iniciante',
     lessons: [L3, L4, L5, L6],
   },

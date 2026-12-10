@@ -146,12 +146,12 @@ export default function ReferencePlayer({
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
         <span className="font-extrabold text-ink">Ouvir a referência</span>
         {referenceAudioUrl ? (
-          <span className="rounded-full bg-sky/10 px-2 py-0.5 text-xs font-bold text-sky-700">
+          <span className="rounded-full bg-sky/10 px-2 py-0.5 text-xs font-bold text-sky-400">
             🎙️ Gravação do professor{referenceLabel ? ` — ${referenceLabel}` : ''}
           </span>
         ) : (
           <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-800">
-            🔊 Referência sintetizada (tom gerado pelo app — não é gravação do professor)
+            🔊 Tom sintetizado (não é gravação do professor)
           </span>
         )}
       </div>
@@ -160,10 +160,7 @@ export default function ReferencePlayer({
         <audio ref={audioRef} src={referenceAudioUrl} onEnded={() => setPlaying(false)} className="hidden" />
       )}
 
-      <p className="mb-3 text-sm text-muted">
-        Notas: {noteNames.join(' · ')}. Um Dó escrito soa{' '}
-        {instrument === 'alto' ? 'Mi♭ no sax alto' : 'Si♭ no sax tenor'}.
-      </p>
+      <p className="mb-3 text-sm text-muted">Notas: {noteNames.join(' · ')}.</p>
 
       <div className="mb-3 flex gap-1.5">
         {Array.from({ length: totalBeats }).map((_, i) => (
@@ -193,9 +190,8 @@ export default function ReferencePlayer({
       )}
       {referenceAudioUrl && (
         <>
-          <p className="mb-1 text-xs font-bold text-sky-700">
-            Tocando junto com a gravação do professor — ajuste a velocidade abaixo. O andamento em
-            bpm só vale para o tom sintetizado.
+          <p className="mb-1 text-xs font-bold text-sky-400">
+            Tocando junto com a gravação do professor — ajuste a velocidade abaixo.
           </p>
           <label className="mb-1 block text-xs font-bold text-muted">
             Velocidade do áudio do professor: {clampRate(audioRate).toFixed(2)}x
@@ -236,9 +232,6 @@ export default function ReferencePlayer({
           </button>
         )}
       </div>
-      <p className="mt-2 text-xs text-muted">
-        Dica: ouça primeiro, depois toque junto no mesmo andamento. A pausa também é tocada — o silêncio faz parte do exercício.
-      </p>
     </div>
   );
 }

@@ -17,10 +17,7 @@ export default async function PraticaPage() {
     <div className="flex flex-col gap-4">
       <div>
         <h1 className="text-2xl font-extrabold">Prática livre</h1>
-        <p className="text-muted">
-          Os exercícios que você repete em casa: notas longas, oitava, escalas, melodia. Registre o que
-          praticou e por quanto tempo — vale 10 XP por dia.
-        </p>
+        <p className="text-muted">Registre o que praticou — vale 10 XP por dia.</p>
       </div>
       <Card>
         <SectionTitle>🎯 Sugestão de rotina (5–10 min)</SectionTitle>

@@ -57,10 +57,7 @@ export default function Quiz({
   return (
     <div className="rounded-2xl border border-line bg-surface p-4">
       <p className="mb-1 font-extrabold text-ink">Quiz — correção automática</p>
-      <p className="mb-4 text-sm text-muted">
-        Responda todas as perguntas e envie: a correção aparece depois do envio, pergunta por
-        pergunta. Precisa de 70% para passar — e você pode refazer quantas vezes quiser.
-      </p>
+      <p className="mb-4 text-sm text-muted">Precisa de 70% para passar.</p>
       {questions.map((q, qi) => {
         const selected = answers[q.id];
         const fb = feedbackFor(q.id);
@@ -78,7 +75,7 @@ export default function Quiz({
                   ? fb?.correct && chosen
                     ? 'border-plum bg-plum/20'
                     : chosen
-                      ? 'border-red-400 bg-red-50'
+                      ? 'border-red-400 bg-red-400/15'
                       : 'border-line bg-surface'
                   : chosen
                     ? 'border-plum bg-white/5'
@@ -98,7 +95,7 @@ export default function Quiz({
               })}
             </div>
             {fb && (
-              <p className={`mt-2 text-sm ${fb.correct ? 'text-green-400' : 'text-red-700'}`}>
+              <p className={`mt-2 text-sm ${fb.correct ? 'text-green-400' : 'text-red-400'}`}>
                 {fb.correct ? 'Certo. ' : 'Não foi essa. '}
                 {fb.explanation}
               </p>

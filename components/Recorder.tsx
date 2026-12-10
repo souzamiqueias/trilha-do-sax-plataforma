@@ -199,9 +199,8 @@ const RECORD_AUTO_STOP_BYTES = 9 * 1024 * 1024;
       <div className="rounded-2xl border border-amber-400/30 bg-amber-400/10 p-4">
         <p className="font-extrabold text-amber-200">Antes de gravar — consentimento</p>
         <p className="mt-1 text-sm text-amber-200">
-          Sua gravação fica guardada de forma privada e é ouvida apenas por você e pelo seu professor,
-          para corrigir som, embocadura e ritmo na aula. Ela não é compartilhada com outros alunos nem
-          usada para nenhum outro fim. O app não analisa sua afinação ou ritmo automaticamente.
+          Sua gravação fica guardada de forma privada e é ouvida apenas por você e pelo seu professor.
+          Não é compartilhada com outros alunos nem usada para outro fim.
         </p>
         <label className="mt-3 flex cursor-pointer items-start gap-2 text-sm font-bold text-amber-200">
           <input
@@ -227,9 +226,7 @@ const RECORD_AUTO_STOP_BYTES = 9 * 1024 * 1024;
     return (
       <div className="rounded-2xl border border-plum bg-plum/20 p-4">
         <p className="font-extrabold text-green-300">✅ Gravação enviada!</p>
-        <p className="text-sm text-green-300">
-          O professor vai ouvir e responder na próxima aula (ou pedir revisão, se precisar). Missão concluída — +20 XP.
-        </p>
+        <p className="text-sm text-green-300">O professor ouve na próxima aula.</p>
       </div>
     );
   }
@@ -259,7 +256,7 @@ const RECORD_AUTO_STOP_BYTES = 9 * 1024 * 1024;
       </div>
       {error && <p className="mb-3 text-sm font-bold text-red-400">{error}</p>}
       {limitReached && localUrl && (
-        <p className="mb-3 text-sm font-bold text-amber-700">
+        <p className="mb-3 text-sm font-bold text-amber-300">
           A gravação parou sozinha no limite de 9 MB. Dá para enviar este trecho — ou grave um
           mais curto.
         </p>
