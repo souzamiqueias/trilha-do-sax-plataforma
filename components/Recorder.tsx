@@ -71,19 +71,47 @@ export default function Recorder({
     if (audioRef.current) {
       audioRef.current.pause();
     }
+    // Declarado fora do try para o catch conseguir interromper o stream
+    // se a criação do MediaRecorder falhar depois do microfone concedido.
+    let stream: MediaStream | null = null;
     try {
       if (!navigator.mediaDevices?.getUserMedia) {
         throw new Error('mic-indisponivel');
       }
       // O pedido de microfone pode ficar pendente para sempre num navegador
       // sem microfone (sem erro e sem pedido de permissão) — o botão
-      // pareceria morto. O timeout de 8 s garante uma mensagem ao aluno.
-      const stream = await Promise.race([
-        navigator.mediaDevices.getUserMedia({ audio: true }),
-        new Promise<never>((_, reject) =>
-          setTimeout(() => reject(new Error('mic-timeout')), 8000),
-        ),
-      ]);
+      // pareceria morto. O timeout garante uma mensagem ao aluno.
+      // Atenção: Promise.race NÃO cancela o getUserMedia. Se o tempo
+      // estourar e a aluna autorizar depois, o stream chegaria órfão e o
+      // microfone ficaria ligado sem ela perceber. Por isso: (1) se o
+      // timeout vencer, marcamos timedOut e qualquer stream que chegar
+      // atrasado é interrompido na hora; (2) se a criação do MediaRecorder
+      // falhar depois do microfone concedido, o stream é interrompido no
+      // catch; (3) o timer é limpo quando o microfone responde a tempo.
+      // 15 s: tempo suficiente para ler e responder o pedido de permissão
+      // na primeira vez, sem deixar o botão pendurado para sempre.
+      let timedOut = false;
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      const micPromise = navigator.mediaDevices.getUserMedia({ audio: true });
+      micPromise
+        .then((lateStream) => {
+          if (timedOut) lateStream.getTracks().forEach((t) => t.stop());
+        })
+        .catch(() => {
+          /* negação ou erro: o race já trata */
+        });
+      const timeoutPromise = new Promise<never>((_, reject) => {
+        timer = setTimeout(() => {
+          timedOut = true;
+          reject(new Error('mic-timeout'));
+        }, 15000);
+      });
+      try {
+        stream = await Promise.race([micPromise, timeoutPromise]);
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
+      if (!stream) throw new Error('mic-indisponivel');
       streamRef.current = stream;
       chunksRef.current = [];
       bytesRef.current = 0;
@@ -113,6 +141,12 @@ export default function Recorder({
       rec.start(1000);
       setRecording(true);
     } catch {
+      // Se o microfone foi concedido mas algo falhou depois (ex.: a
+      // criação do MediaRecorder), o stream não pode ficar ligado.
+      if (stream) {
+        stream.getTracks().forEach((t) => t.stop());
+      }
+      streamRef.current = null;
       setError('Não consegui acessar o microfone. Verifique a permissão do navegador e tente de novo.');
     }
   };
