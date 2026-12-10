@@ -4,16 +4,19 @@ import Link from 'next/link';
 export function ProgressBar({ value, max, className = '' }: { value: number; max: number; className?: string }) {
   const pct = max > 0 ? Math.min(100, Math.round((value / max) * 100)) : 0;
   return (
-    <div className={`h-3 w-full overflow-hidden rounded-full bg-stone-200 ${className}`}>
-      <div className="h-full rounded-full bg-leaf transition-all" style={{ width: `${pct}%` }} />
+    <div className={`h-3 w-full overflow-hidden rounded-full bg-white/10 ${className}`}>
+      <div
+        className="h-full rounded-full bg-gradient-to-r from-plum to-grape transition-all"
+        style={{ width: `${pct}%` }}
+      />
     </div>
   );
 }
 
 export function LevelBadge({ level }: { level: 'bronze' | 'prata' | 'ouro' | null }) {
-  if (!level) return <span className="rounded-full bg-stone-200 px-2 py-0.5 text-xs font-bold text-stone-600">Não iniciada</span>;
+  if (!level) return <span className="rounded-full bg-white/10 px-2 py-0.5 text-xs font-bold text-muted">Não iniciada</span>;
   const styles = {
-    bronze: 'bg-amber-100 text-amber-800 border-amber-300',
+    bronze: 'bg-amber-100 text-amber-800 border-amber-400/30',
     prata: 'bg-slate-200 text-slate-800 border-slate-300',
     ouro: 'bg-yellow-100 text-yellow-800 border-yellow-400',
   } as const;
@@ -25,17 +28,21 @@ export function LevelBadge({ level }: { level: 'bronze' | 'prata' | 'ouro' | nul
 
 export function Card({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
-    <div className={`rounded-2xl border border-stone-200 bg-white p-5 shadow-sm ${className}`}>{children}</div>
+    <div className={`rounded-3xl border border-line bg-surface p-5 shadow-lg shadow-black/20 ${className}`}>
+      {children}
+    </div>
   );
 }
 
 export function SectionTitle({ children }: { children: ReactNode }) {
-  return <h2 className="mb-3 text-lg font-extrabold text-stone-800">{children}</h2>;
+  return <h2 className="mb-3 text-lg font-extrabold text-ink">{children}</h2>;
 }
 
 export function Notice({ children }: { children: ReactNode }) {
   return (
-    <div className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">{children}</div>
+    <div className="rounded-2xl border border-amber-400/30 bg-amber-400/10 p-4 text-sm text-amber-200">
+      {children}
+    </div>
   );
 }
 
@@ -45,7 +52,7 @@ export function PrimaryButton({
 }: React.ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
     <button
-      className="rounded-xl bg-leaf px-5 py-3 font-extrabold text-white shadow-sm transition hover:bg-leaf-dark disabled:cursor-not-allowed disabled:opacity-50"
+      className="rounded-2xl bg-plum px-5 py-3 font-extrabold text-white shadow-lg shadow-plum/30 transition hover:bg-plum-dark disabled:cursor-not-allowed disabled:opacity-50"
       {...props}
     >
       {children}

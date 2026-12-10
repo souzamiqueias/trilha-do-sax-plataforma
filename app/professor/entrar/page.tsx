@@ -55,18 +55,18 @@ export default function TeacherLoginPage() {
     <main className="mx-auto flex min-h-screen w-full max-w-md flex-col justify-center px-4 py-10">
       <p className="text-center text-4xl">👨‍🏫</p>
       <h1 className="mt-2 text-center text-3xl font-extrabold">Entrar — professor</h1>
-      <p className="mt-1 text-center text-stone-600">
+      <p className="mt-1 text-center text-muted">
         Acesso ao Teacher Studio: alunos, gravações, validações e áudios de referência.
       </p>
       <form onSubmit={submit} className="mt-6 flex flex-col gap-3">
-        <label className="text-sm font-bold text-stone-700">
+        <label className="text-sm font-bold text-ink">
           E-mail
           <input
             type="email"
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="mt-1 w-full rounded-xl border border-stone-300 p-3 font-normal"
+            className="mt-1 w-full rounded-xl border border-line p-3 font-normal"
             placeholder="professor@exemplo.com"
           />
         </label>
@@ -78,22 +78,22 @@ export default function TeacherLoginPage() {
           autoComplete="current-password"
         />
         <p className="text-right text-sm">
-          <Link href="/recuperar-senha" className="font-bold text-leaf-dark underline">
+          <Link href="/recuperar-senha" className="font-bold text-plum-light underline">
             Esqueci a senha
           </Link>
         </p>
-        {error && <p className="text-sm font-bold text-red-600">{error}</p>}
+        {error && <p className="text-sm font-bold text-red-400">{error}</p>}
         <button
           type="submit"
           disabled={loading}
-          className="rounded-xl bg-stone-900 px-5 py-3 font-extrabold text-white hover:bg-stone-700 disabled:opacity-50"
+          className="rounded-2xl bg-plum px-5 py-3 font-extrabold text-white shadow-lg shadow-plum/30 hover:bg-plum-dark disabled:opacity-50"
         >
           {loading ? 'Entrando…' : 'Entrar no Teacher Studio'}
         </button>
       </form>
-      <p className="mt-4 text-center text-sm text-stone-600">
+      <p className="mt-4 text-center text-sm text-muted">
         É aluno?{' '}
-        <Link href="/login" className="font-bold text-leaf-dark underline">
+        <Link href="/login" className="font-bold text-plum-light underline">
           Entrar como aluno
         </Link>
       </p>

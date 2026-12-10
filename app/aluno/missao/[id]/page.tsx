@@ -48,7 +48,7 @@ export default async function MissaoPage({ params }: { params: Promise<{ id: str
 
   return (
     <div className="flex flex-col gap-4">
-      <Link href={`/aluno/licao/${lesson.id}`} className="text-sm font-bold text-leaf-dark underline">
+      <Link href={`/aluno/licao/${lesson.id}`} className="text-sm font-bold text-plum-light underline">
         ← Voltar para a lição — Aula {lesson.number}: {lesson.title}
       </Link>
       <MissionRunner

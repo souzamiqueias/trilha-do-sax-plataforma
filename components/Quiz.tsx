@@ -55,9 +55,9 @@ export default function Quiz({
     result?.feedback.find((f) => f.questionId === questionId);
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-white p-4">
-      <p className="mb-1 font-extrabold text-stone-800">Quiz — correção automática</p>
-      <p className="mb-4 text-sm text-stone-600">
+    <div className="rounded-2xl border border-line bg-surface p-4">
+      <p className="mb-1 font-extrabold text-ink">Quiz — correção automática</p>
+      <p className="mb-4 text-sm text-muted">
         Responda todas as perguntas e envie: a correção aparece depois do envio, pergunta por
         pergunta. Precisa de 70% para passar — e você pode refazer quantas vezes quiser.
       </p>
@@ -66,7 +66,7 @@ export default function Quiz({
         const fb = feedbackFor(q.id);
         return (
           <div key={q.id} className="mb-5">
-            <p className="mb-2 font-bold text-stone-800">
+            <p className="mb-2 font-bold text-ink">
               {qi + 1}. {q.question}
             </p>
             <div className="flex flex-col gap-2">
@@ -76,13 +76,13 @@ export default function Quiz({
                 // Depois do envio: a opção certa fica verde e a escolhida errada, vermelha.
                 const style = result
                   ? fb?.correct && chosen
-                    ? 'border-leaf bg-leaf-light/60'
+                    ? 'border-plum bg-plum/20'
                     : chosen
                       ? 'border-red-400 bg-red-50'
-                      : 'border-stone-200 bg-white'
+                      : 'border-line bg-surface'
                   : chosen
-                    ? 'border-stone-800 bg-stone-100'
-                    : 'border-stone-200 bg-white hover:border-stone-400';
+                    ? 'border-plum bg-white/5'
+                    : 'border-line bg-surface hover:border-plum';
                 return (
                   <button
                     key={oi}
@@ -98,7 +98,7 @@ export default function Quiz({
               })}
             </div>
             {fb && (
-              <p className={`mt-2 text-sm ${fb.correct ? 'text-green-700' : 'text-red-700'}`}>
+              <p className={`mt-2 text-sm ${fb.correct ? 'text-green-400' : 'text-red-700'}`}>
                 {fb.correct ? 'Certo. ' : 'Não foi essa. '}
                 {fb.explanation}
               </p>
@@ -106,10 +106,10 @@ export default function Quiz({
           </div>
         );
       })}
-      {error && <p className="mb-3 text-sm font-bold text-red-600">{error}</p>}
+      {error && <p className="mb-3 text-sm font-bold text-red-400">{error}</p>}
       {result ? (
         <div
-          className={`rounded-xl p-4 ${result.passed ? 'bg-leaf-light/60' : 'bg-amber-50 border border-amber-300'}`}
+          className={`rounded-xl p-4 ${result.passed ? 'bg-plum/20' : 'bg-amber-400/10 border border-amber-400/30'}`}
         >
           <p className="font-extrabold">
             {result.passed
@@ -118,7 +118,7 @@ export default function Quiz({
           </p>
           <button
             onClick={reset}
-            className="mt-3 rounded-xl bg-stone-800 px-4 py-2 font-bold text-white"
+            className="mt-3 rounded-xl bg-plum px-4 py-2 font-bold text-white"
           >
             Refazer o quiz
           </button>
@@ -127,7 +127,7 @@ export default function Quiz({
         <button
           onClick={submit}
           disabled={answered < questions.length || saving}
-          className="w-full rounded-xl bg-leaf px-5 py-3 font-extrabold text-white hover:bg-leaf-dark disabled:opacity-50"
+          className="w-full rounded-xl bg-plum px-5 py-3 font-extrabold text-white hover:bg-plum-dark disabled:opacity-50"
         >
           {saving ? 'Enviando…' : `Enviar respostas (${answered}/${questions.length})`}
         </button>

@@ -64,13 +64,13 @@ export default function ClapAlong({
 
   const isClapBeat = beatIndex >= 0 && clapBeats[beatIndex];
   return (
-    <div className="rounded-2xl border border-stone-200 bg-white p-4">
-      <p className="mb-1 font-extrabold text-stone-800">Palmas com o metrônomo ({bpm} bpm)</p>
-      <p className="mb-4 text-sm text-stone-600">{description}</p>
+    <div className="rounded-2xl border border-line bg-surface p-4">
+      <p className="mb-1 font-extrabold text-ink">Palmas com o metrônomo ({bpm} bpm)</p>
+      <p className="mb-4 text-sm text-muted">{description}</p>
       <div className="mb-4 flex justify-center">
         <div
           className={`flex h-32 w-32 items-center justify-center rounded-full text-4xl font-extrabold text-white transition-all duration-100 ${
-            playing && isClapBeat ? 'scale-110 bg-leaf' : playing ? 'scale-95 bg-stone-300' : 'bg-stone-200'
+            playing && isClapBeat ? 'scale-110 bg-plum' : playing ? 'scale-95 bg-white/15' : 'bg-white/10'
           }`}
         >
           {playing ? (isClapBeat ? '👏' : '…') : '♪'}
@@ -83,18 +83,18 @@ export default function ClapAlong({
             className={`flex h-10 w-10 items-center justify-center rounded-full text-sm font-bold ${
               playing && beatIndex === i
                 ? clap
-                  ? 'bg-leaf text-white'
+                  ? 'bg-plum text-white'
                   : 'bg-amber-400 text-white'
                 : clap
-                  ? 'bg-stone-200 text-stone-700'
-                  : 'bg-stone-100 text-stone-400'
+                  ? 'bg-white/10 text-ink'
+                  : 'bg-white/5 text-muted'
             }`}
           >
             {clap ? '👏' : '–'}
           </div>
         ))}
       </div>
-      <p className="mb-3 text-center text-sm text-stone-600">
+      <p className="mb-3 text-center text-sm text-muted">
         {playing
           ? isClapBeat
             ? 'Palma agora!'
@@ -105,7 +105,7 @@ export default function ClapAlong({
       </p>
       <div className="flex gap-2">
         {!playing && !finished && (
-          <button onClick={start} className="flex-1 rounded-xl bg-leaf px-5 py-3 font-extrabold text-white hover:bg-leaf-dark">
+          <button onClick={start} className="flex-1 rounded-xl bg-plum px-5 py-3 font-extrabold text-white hover:bg-plum-dark">
             ▶ Começar as palmas
           </button>
         )}
@@ -116,12 +116,12 @@ export default function ClapAlong({
         )}
         {finished && (
           <>
-            <button onClick={start} className="flex-1 rounded-xl bg-stone-200 px-5 py-3 font-extrabold text-stone-800">
+            <button onClick={start} className="flex-1 rounded-xl bg-white/10 px-5 py-3 font-extrabold text-ink">
               Repetir
             </button>
             <button
               onClick={onComplete}
-              className="flex-1 rounded-xl bg-leaf px-5 py-3 font-extrabold text-white hover:bg-leaf-dark"
+              className="flex-1 rounded-xl bg-plum px-5 py-3 font-extrabold text-white hover:bg-plum-dark"
             >
               Consegui acompanhar — concluir (+20 XP)
             </button>

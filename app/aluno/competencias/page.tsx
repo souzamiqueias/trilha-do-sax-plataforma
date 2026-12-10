@@ -18,12 +18,12 @@ export default async function CompetenciasPage() {
     <div className="flex flex-col gap-4">
       <div>
         <h1 className="text-2xl font-extrabold">🧭 Mapa de competências</h1>
-        <p className="text-stone-600">
+        <p className="text-muted">
           As 61 aulas do Primeiro Ciclo continuam como currículo de referência — mas o seu progresso é por
           competência, com pré-requisitos definidos. Você pode avançar numa área enquanto reforça outra.
           O avanço é por domínio, nunca por data.
         </p>
-        <p className="mt-1 text-sm font-bold text-stone-700">
+        <p className="mt-1 text-sm font-bold text-ink">
           Atenção à diferença: concluir missões é <em>atividade</em>. A competência só conta como
           demonstrada quando o professor valida a lição (Ouro) — e como consolidada quando todas as
           lições daquela competência têm Ouro.
@@ -49,12 +49,12 @@ export default async function CompetenciasPage() {
             <Card key={c.id} className={isUnlocked ? '' : 'opacity-70'}>
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <p className="font-extrabold text-stone-900">
+                  <p className="font-extrabold text-ink">
                     {c.name} {!isUnlocked && '🔒'}
                   </p>
-                  <p className="text-sm text-stone-600">{c.description}</p>
+                  <p className="text-sm text-muted">{c.description}</p>
                   {c.requires && c.requires.length > 0 && (
-                    <p className="mt-1 text-xs font-bold text-stone-500">
+                    <p className="mt-1 text-xs font-bold text-muted">
                       Pré-requisito:{' '}
                       {c.requires
                         .map((r) => COMPETENCIES.find((x) => x.id === r)?.name ?? r)
@@ -66,15 +66,15 @@ export default async function CompetenciasPage() {
                     </p>
                   )}
                 </div>
-                <span className="text-sm font-bold text-stone-600">
+                <span className="text-sm font-bold text-muted">
                   {done}/{total} missões
                 </span>
               </div>
               <ProgressBar value={done} max={total} className="mt-2" />
-              <p className="mt-2 text-sm text-stone-700">
+              <p className="mt-2 text-sm text-ink">
                 <span className="font-bold">Atividades concluídas:</span> {done} de {total} missões
               </p>
-              <p className="text-sm text-stone-700">
+              <p className="text-sm text-ink">
                 <span className="font-bold">Validação do professor:</span>{' '}
                 {lessonTotal > 0 ? `${validated} de ${lessonTotal} lições com Ouro — ` : ''}
                 {validatedLabel}
@@ -84,7 +84,7 @@ export default async function CompetenciasPage() {
         })}
       </div>
       <SectionTitle>Como ler este mapa</SectionTitle>
-      <p className="text-sm text-stone-600">
+      <p className="text-sm text-muted">
         A barra mostra as <strong>atividades concluídas</strong> (missões feitas). A linha de validação
         mostra as <strong>competências demonstradas</strong>: cada lição com Ouro (validada pelo professor
         na aula) demonstra as competências que ela trabalha. Com Ouro em todas as lições da competência,

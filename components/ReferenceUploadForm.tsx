@@ -57,9 +57,9 @@ export default function ReferenceUploadForm() {
   };
 
   return (
-    <form onSubmit={submit} className="flex flex-col gap-3 rounded-2xl border border-stone-200 bg-white p-4">
+    <form onSubmit={submit} className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-4">
       <p className="font-extrabold">Enviar áudio ou vídeo de referência</p>
-      <p className="text-sm text-stone-600">
+      <p className="text-sm text-muted">
         O áudio real do professor substitui o tom sintetizado na missão. Marque o instrumento: o aluno só
         ouve a versão do instrumento dele (ou a sua demonstração). Vídeos de embocadura usam o tipo
         &ldquo;Demonstração de embocadura&rdquo; e aparecem no espaço reservado da Aula 1.
@@ -73,7 +73,7 @@ export default function ReferenceUploadForm() {
               setLessonId(e.target.value);
               setMissionId('');
             }}
-            className="mt-1 w-full rounded-xl border border-stone-300 p-3 font-normal"
+            className="mt-1 w-full rounded-xl border border-line p-3 font-normal"
           >
             {ALL_LESSONS.map((l) => (
               <option key={l.id} value={l.id}>
@@ -87,7 +87,7 @@ export default function ReferenceUploadForm() {
           <select
             value={missionId}
             onChange={(e) => setMissionId(e.target.value)}
-            className="mt-1 w-full rounded-xl border border-stone-300 p-3 font-normal"
+            className="mt-1 w-full rounded-xl border border-line p-3 font-normal"
           >
             <option value="">— Aula toda —</option>
             {lesson?.missions.map((m) => (
@@ -102,7 +102,7 @@ export default function ReferenceUploadForm() {
           <select
             value={instrument}
             onChange={(e) => setInstrument(e.target.value as Instrument | 'teacher')}
-            className="mt-1 w-full rounded-xl border border-stone-300 p-3 font-normal"
+            className="mt-1 w-full rounded-xl border border-line p-3 font-normal"
           >
             <option value="alto">Sax alto</option>
             <option value="tenor">Sax tenor</option>
@@ -114,7 +114,7 @@ export default function ReferenceUploadForm() {
           <select
             value={mediaType}
             onChange={(e) => setMediaType(e.target.value as 'audio' | 'video')}
-            className="mt-1 w-full rounded-xl border border-stone-300 p-3 font-normal"
+            className="mt-1 w-full rounded-xl border border-line p-3 font-normal"
           >
             <option value="audio">Áudio</option>
             <option value="video">Vídeo</option>
@@ -125,7 +125,7 @@ export default function ReferenceUploadForm() {
           <select
             value={kind}
             onChange={(e) => setKind(e.target.value as 'note' | 'exercise' | 'embouchure_demo')}
-            className="mt-1 w-full rounded-xl border border-stone-300 p-3 font-normal"
+            className="mt-1 w-full rounded-xl border border-line p-3 font-normal"
           >
             <option value="note">Nota isolada</option>
             <option value="exercise">Exercício / melodia</option>
@@ -138,7 +138,7 @@ export default function ReferenceUploadForm() {
             type="text"
             value={noteLabel}
             onChange={(e) => setNoteLabel(e.target.value)}
-            className="mt-1 w-full rounded-xl border border-stone-300 p-3 font-normal"
+            className="mt-1 w-full rounded-xl border border-line p-3 font-normal"
             placeholder="O que é este áudio?"
           />
         </label>
@@ -150,14 +150,14 @@ export default function ReferenceUploadForm() {
           type="file"
           accept={mediaType === 'audio' ? 'audio/*' : 'video/*'}
           onChange={(e) => setFile(e.target.files?.[0] ?? null)}
-          className="mt-1 w-full rounded-xl border border-stone-300 p-3 font-normal"
+          className="mt-1 w-full rounded-xl border border-line p-3 font-normal"
         />
       </label>
-      {msg && <p className="text-sm font-bold text-stone-700">{msg}</p>}
+      {msg && <p className="text-sm font-bold text-ink">{msg}</p>}
       <button
         type="submit"
         disabled={uploading || !file}
-        className="rounded-xl bg-stone-900 px-5 py-3 font-extrabold text-white hover:bg-stone-700 disabled:opacity-50"
+        className="rounded-xl bg-surface px-5 py-3 font-extrabold text-white hover:bg-white/10 disabled:opacity-50"
       >
         {uploading ? 'Enviando…' : 'Enviar referência'}
       </button>

@@ -18,8 +18,8 @@ export default function InstrumentSwitcher({ current }: { current: Instrument | 
   };
 
   return (
-    <div className="flex items-center gap-2">
-      <span className="text-sm font-bold text-stone-600">Meu sax:</span>
+    <div className="flex flex-wrap items-center gap-2">
+      <span className="text-sm font-bold text-muted">Meu sax:</span>
       {(
         [
           { value: 'alto', label: 'Alto' },
@@ -30,15 +30,15 @@ export default function InstrumentSwitcher({ current }: { current: Instrument | 
           key={opt.value}
           onClick={() => change(opt.value)}
           disabled={saving}
-          className={`rounded-lg px-3 py-1.5 text-sm font-bold ${
-            value === opt.value ? 'bg-leaf text-white' : 'bg-stone-200 text-stone-700'
+          className={`rounded-full px-4 py-1.5 text-sm font-bold transition ${
+            value === opt.value ? 'bg-plum text-white shadow-lg shadow-plum/30' : 'bg-white/5 text-muted hover:bg-white/10 hover:text-ink'
           }`}
         >
           {opt.label}
         </button>
       ))}
-      {saved && <span className="text-xs font-bold text-green-700">Salvo ✓</span>}
-      <span className="text-xs text-stone-500">
+      {saved && <span className="text-xs font-bold text-green-400">Salvo ✓</span>}
+      <span className="text-xs text-muted">
         (Dó escrito soa {value === 'alto' ? 'Mi♭ no alto' : 'Si♭ no tenor'})
       </span>
     </div>

@@ -35,48 +35,48 @@ export default function ForgotPasswordPage() {
     <main className="mx-auto flex min-h-screen w-full max-w-md flex-col justify-center px-4 py-10">
       <p className="text-center text-4xl">🔑</p>
       <h1 className="mt-2 text-center text-3xl font-extrabold">Esqueci a senha</h1>
-      <p className="mt-1 text-center text-stone-600">
+      <p className="mt-1 text-center text-muted">
         Digite o e-mail da sua conta. Vamos enviar um link para criar uma senha nova.
       </p>
       {sent ? (
-        <div className="mt-6 rounded-xl bg-leaf-light/60 p-4 text-sm font-bold text-green-900">
+        <div className="mt-6 rounded-xl bg-plum/20 p-4 text-sm font-bold text-green-300">
           <p>Se esse e-mail tem conta, o link de recuperação já foi enviado.</p>
           <p className="mt-2 font-normal">
             Confira a caixa de entrada (e o spam). O link vale por 1 hora — clique nele e crie a
             senha nova na mesma hora.
           </p>
           <p className="mt-4 text-center">
-            <Link href="/login" className="font-bold text-leaf-dark underline">
+            <Link href="/login" className="font-bold text-plum-light underline">
               Voltar para o login
             </Link>
           </p>
         </div>
       ) : (
         <form onSubmit={submit} className="mt-6 flex flex-col gap-3">
-          <label className="text-sm font-bold text-stone-700">
+          <label className="text-sm font-bold text-ink">
             E-mail
             <input
               type="email"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="mt-1 w-full rounded-xl border border-stone-300 p-3 font-normal"
+              className="mt-1 w-full rounded-xl border border-line p-3 font-normal"
               placeholder="voce@exemplo.com"
             />
           </label>
-          {error && <p className="text-sm font-bold text-red-600">{error}</p>}
+          {error && <p className="text-sm font-bold text-red-400">{error}</p>}
           <button
             type="submit"
             disabled={loading}
-            className="rounded-xl bg-leaf px-5 py-3 font-extrabold text-white hover:bg-leaf-dark disabled:opacity-50"
+            className="rounded-xl bg-plum px-5 py-3 font-extrabold text-white hover:bg-plum-dark disabled:opacity-50"
           >
             {loading ? 'Enviando…' : 'Enviar link de recuperação'}
           </button>
         </form>
       )}
-      <p className="mt-4 text-center text-sm text-stone-600">
+      <p className="mt-4 text-center text-sm text-muted">
         Lembrou a senha?{' '}
-        <Link href="/login" className="font-bold text-leaf-dark underline">
+        <Link href="/login" className="font-bold text-plum-light underline">
           Entrar
         </Link>
       </p>

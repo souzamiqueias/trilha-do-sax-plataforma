@@ -20,11 +20,11 @@ export default async function MundoPage({ params }: { params: Promise<{ id: stri
   return (
     <div className="flex flex-col gap-4">
       <div>
-        <Link href="/aluno" className="text-sm font-bold text-leaf-dark underline">
+        <Link href="/aluno" className="text-sm font-bold text-plum-light underline">
           ← Voltar para a trilha
         </Link>
         <h1 className="mt-1 text-2xl font-extrabold">{world.name}</h1>
-        <p className="text-stone-600">{world.description}</p>
+        <p className="text-muted">{world.description}</p>
       </div>
       <div className="flex flex-col gap-3">
         {world.lessons.map((lesson) => {
@@ -39,12 +39,12 @@ export default async function MundoPage({ params }: { params: Promise<{ id: stri
             <Card key={lesson.id} className={unlocked ? '' : 'opacity-70'}>
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <p className="font-extrabold text-stone-900">
+                  <p className="font-extrabold text-ink">
                     Aula {lesson.number} — {lesson.title}
                   </p>
-                  <p className="text-sm text-stone-600">{lesson.objective}</p>
-                  <p className="mt-1 text-xs text-stone-500">Fontes: {lesson.source}</p>
-                  <p className="mt-1 text-xs font-bold text-stone-500">
+                  <p className="text-sm text-muted">{lesson.objective}</p>
+                  <p className="mt-1 text-xs text-muted">Fontes: {lesson.source}</p>
+                  <p className="mt-1 text-xs font-bold text-muted">
                     {done}/{total} missões
                   </p>
                   {missingPre.length > 0 && (
@@ -60,12 +60,12 @@ export default async function MundoPage({ params }: { params: Promise<{ id: stri
               {unlocked ? (
                 <Link
                   href={`/aluno/licao/${lesson.id}`}
-                  className="mt-3 inline-block rounded-xl bg-leaf px-4 py-2 font-extrabold text-white hover:bg-leaf-dark"
+                  className="mt-3 inline-block rounded-xl bg-plum px-4 py-2 font-extrabold text-white hover:bg-plum-dark"
                 >
                   Abrir a lição →
                 </Link>
               ) : (
-                <p className="mt-3 text-sm font-bold text-stone-500">
+                <p className="mt-3 text-sm font-bold text-muted">
                   🔒 Bloqueada — conclua a lição anterior (Prata) ou peça ao professor para liberar.
                 </p>
               )}
@@ -74,7 +74,7 @@ export default async function MundoPage({ params }: { params: Promise<{ id: stri
         })}
       </div>
       <SectionTitle>Como funciona o avanço</SectionTitle>
-      <p className="text-sm text-stone-600">
+      <p className="text-sm text-muted">
         Cada lição tem 3 níveis: <strong>Bronze</strong> (missões registradas), <strong>Prata</strong>{' '}
         (quiz aprovado com 70% ou mais + gravação enviada) e <strong>Ouro</strong> (validação do professor na
         aula). A próxima lição abre quando a atual chega a Prata — ou quando o professor libera

@@ -12,7 +12,7 @@ export default function SignOutButton() {
         router.push('/');
         router.refresh();
       }}
-      className="rounded-lg bg-stone-200 px-3 py-1.5 text-sm font-bold text-stone-700 hover:bg-stone-300"
+      className="rounded-lg px-3 py-1.5 text-sm font-bold text-muted hover:bg-white/10 hover:text-ink"
     >
       Sair
     </button>

@@ -30,7 +30,7 @@ export default async function ProfessorHome() {
     <div className="flex flex-col gap-4">
       <div>
         <h1 className="text-2xl font-extrabold">Seus alunos</h1>
-        <p className="text-stone-600">
+        <p className="text-muted">
           Trilha individual por aluno: o que cada um praticou, onde está travando, o que precisa de reforço
           e o que ensinar na próxima aula.
         </p>
@@ -39,7 +39,7 @@ export default async function ProfessorHome() {
       {rows.length === 0 && (
         <Card>
           <p className="font-bold">Nenhum aluno ainda.</p>
-          <p className="text-sm text-stone-600">
+          <p className="text-sm text-muted">
             Quando um aluno criar conta em <span className="font-mono">/cadastro</span>, ele aparece aqui.
           </p>
         </Card>
@@ -48,13 +48,13 @@ export default async function ProfessorHome() {
       <div className="flex flex-col gap-3">
         {rows.map(({ student, state, pending, currentLesson }) => (
           <Link key={student.id} href={`/professor/aluno/${student.id}`}>
-            <Card className="transition hover:border-stone-400">
+            <Card className="transition hover:border-plum">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <p className="font-extrabold text-stone-900">
+                  <p className="font-extrabold text-ink">
                     {student.name || student.email} {student.instrument ? `· sax ${student.instrument}` : ''}
                   </p>
-                  <p className="text-sm text-stone-600">
+                  <p className="text-sm text-muted">
                     {state ? (
                       <>
                         ⭐ {state.xpTotal} XP · 🔥 {state.streak} {state.streak === 1 ? 'dia' : 'dias'} ·{' '}
@@ -84,7 +84,7 @@ export default async function ProfessorHome() {
 
       <SectionTitle>Atalhos</SectionTitle>
       <div className="flex flex-wrap gap-2">
-        <Link href="/professor/audios" className="rounded-xl bg-stone-900 px-4 py-3 font-extrabold text-white">
+        <Link href="/professor/audios" className="rounded-xl bg-surface px-4 py-3 font-extrabold text-white">
           🎙️ Enviar áudio/vídeo de referência
         </Link>
       </div>

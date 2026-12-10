@@ -57,10 +57,10 @@ export default function Metronome({
   };
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-white p-4">
+    <div className="rounded-2xl border border-line bg-surface p-4">
       <div className="mb-3 flex items-center justify-between">
-        <span className="font-extrabold text-stone-800">Metrônomo</span>
-        <span className="rounded-full bg-stone-100 px-3 py-1 text-sm font-bold text-stone-700">
+        <span className="font-extrabold text-ink">Metrônomo</span>
+        <span className="rounded-full bg-white/5 px-3 py-1 text-sm font-bold text-ink">
           {bpm} bpm
         </span>
       </div>
@@ -69,12 +69,12 @@ export default function Metronome({
           <div
             key={i}
             className={`h-4 flex-1 rounded-full transition-colors ${
-              playing && currentBeat === i ? (i === 0 ? 'bg-honey' : 'bg-leaf') : 'bg-stone-200'
+              playing && currentBeat === i ? (i === 0 ? 'bg-honey' : 'bg-plum') : 'bg-white/10'
             }`}
           />
         ))}
       </div>
-      <label className="mb-1 block text-xs font-bold text-stone-500">
+      <label className="mb-1 block text-xs font-bold text-muted">
         Andamento: {bpm} bpm
       </label>
       <input
@@ -86,13 +86,13 @@ export default function Metronome({
         className="mb-3 w-full accent-[#58cc02]"
       />
       <div className="mb-3 flex items-center gap-2 text-sm">
-        <span className="font-bold text-stone-600">Subdivisão:</span>
+        <span className="font-bold text-muted">Subdivisão:</span>
         {[1, 2, 4].map((s) => (
           <button
             key={s}
             onClick={() => setSubdivision(s)}
             className={`rounded-lg px-3 py-1 font-bold ${
-              subdivision === s ? 'bg-leaf text-white' : 'bg-stone-100 text-stone-700'
+              subdivision === s ? 'bg-plum text-white' : 'bg-white/5 text-ink'
             }`}
           >
             {s === 1 ? '1 por tempo' : s === 2 ? '2 (colcheias)' : '4 (semicolcheias)'}
@@ -102,7 +102,7 @@ export default function Metronome({
       <button
         onClick={toggle}
         className={`w-full rounded-xl px-4 py-3 font-extrabold text-white ${
-          playing ? 'bg-red-500 hover:bg-red-600' : 'bg-leaf hover:bg-leaf-dark'
+          playing ? 'bg-red-500 hover:bg-red-600' : 'bg-plum hover:bg-plum-dark'
         }`}
       >
         {playing ? 'Parar' : 'Começar'}

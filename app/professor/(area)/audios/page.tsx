@@ -27,7 +27,7 @@ export default async function AudiosPage() {
     <div className="flex flex-col gap-5">
       <div>
         <h1 className="text-2xl font-extrabold">🎙️ Áudios e vídeos de referência</h1>
-        <p className="text-stone-600">
+        <p className="text-muted">
           Envie suas gravações reais (por nota ou exercício, para alto, tenor e demonstração) e os vídeos
           de embocadura. Enquanto não houver gravação real, o aluno ouve o tom sintetizado — marcado
           claramente como &ldquo;referência sintetizada&rdquo;.
@@ -38,7 +38,7 @@ export default async function AudiosPage() {
 
       <div>
         <SectionTitle>Referências enviadas</SectionTitle>
-        {rows.length === 0 && <p className="text-sm text-stone-600">Nenhuma referência enviada ainda.</p>}
+        {rows.length === 0 && <p className="text-sm text-muted">Nenhuma referência enviada ainda.</p>}
         <div className="flex flex-col gap-2">
           {rows.map((r) => (
             <Card key={r.id} className="flex flex-wrap items-center justify-between gap-3 p-4">
@@ -46,7 +46,7 @@ export default async function AudiosPage() {
                 <p className="font-extrabold">
                   {r.note_label ?? `${r.kind === 'embouchure_demo' ? 'Demonstração de embocadura' : r.kind === 'note' ? 'Nota' : 'Exercício'}`}
                 </p>
-                <p className="text-sm text-stone-600">
+                <p className="text-sm text-muted">
                   {r.lesson_id ? `Aula ${getLesson(r.lesson_id)?.number ?? '?'} — ` : ''}
                   {r.mission_id ? `${getMission(r.mission_id)?.mission.title ?? r.mission_id} · ` : ''}
                   {r.media_type === 'video' ? '🎥 Vídeo' : '🔊 Áudio'} ·{' '}

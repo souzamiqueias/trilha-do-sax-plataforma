@@ -81,9 +81,9 @@ export default function FingeringSequence({
   const current = notes[index];
   const fingering = fingeringFor(current.note, current.octave);
   return (
-    <div className="rounded-2xl border border-stone-200 bg-white p-4">
+    <div className="rounded-2xl border border-line bg-surface p-4">
       <div className="mb-2 flex items-center justify-between">
-        <span className="font-extrabold text-stone-800">
+        <span className="font-extrabold text-ink">
           {current.note} {current.octave === 4 && current.note === 'Dó' ? '(grave)' : ''} — nota {index + 1} de {notes.length}
         </span>
         <button
@@ -94,7 +94,7 @@ export default function FingeringSequence({
               setPlaying(true);
             }
           }}
-          className="rounded-xl bg-leaf px-4 py-2 font-extrabold text-white hover:bg-leaf-dark"
+          className="rounded-xl bg-plum px-4 py-2 font-extrabold text-white hover:bg-plum-dark"
         >
           {playing ? '⏸ Pausar' : '▶ Ver a descida'}
         </button>
@@ -109,14 +109,14 @@ export default function FingeringSequence({
               setPlaying(false);
             }}
             className={`rounded-lg px-2.5 py-1 text-sm font-bold ${
-              i === index ? 'bg-leaf text-white' : 'bg-stone-100 text-stone-700'
+              i === index ? 'bg-plum text-white' : 'bg-white/5 text-ink'
             }`}
           >
             {n.note}
           </button>
         ))}
       </div>
-      <p className="mt-2 text-center text-sm text-stone-600">
+      <p className="mt-2 text-center text-sm text-muted">
         {index === 0 && current.note === 'Dó'
           ? 'Dó do 3º espaço: só o dedo médio da mão esquerda.'
           : index === 1

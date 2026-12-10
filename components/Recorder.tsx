@@ -196,14 +196,14 @@ const RECORD_AUTO_STOP_BYTES = 9 * 1024 * 1024;
 
   if (!consent) {
     return (
-      <div className="rounded-2xl border border-amber-300 bg-amber-50 p-4">
-        <p className="font-extrabold text-amber-900">Antes de gravar — consentimento</p>
-        <p className="mt-1 text-sm text-amber-900">
+      <div className="rounded-2xl border border-amber-400/30 bg-amber-400/10 p-4">
+        <p className="font-extrabold text-amber-200">Antes de gravar — consentimento</p>
+        <p className="mt-1 text-sm text-amber-200">
           Sua gravação fica guardada de forma privada e é ouvida apenas por você e pelo seu professor,
           para corrigir som, embocadura e ritmo na aula. Ela não é compartilhada com outros alunos nem
           usada para nenhum outro fim. O app não analisa sua afinação ou ritmo automaticamente.
         </p>
-        <label className="mt-3 flex cursor-pointer items-start gap-2 text-sm font-bold text-amber-900">
+        <label className="mt-3 flex cursor-pointer items-start gap-2 text-sm font-bold text-amber-200">
           <input
             type="checkbox"
             checked={consentChecked}
@@ -215,7 +215,7 @@ const RECORD_AUTO_STOP_BYTES = 9 * 1024 * 1024;
         <button
           disabled={!consentChecked}
           onClick={handleConsent}
-          className="mt-3 rounded-xl bg-leaf px-5 py-3 font-extrabold text-white disabled:opacity-50"
+          className="mt-3 rounded-xl bg-plum px-5 py-3 font-extrabold text-white disabled:opacity-50"
         >
           Concordar e continuar
         </button>
@@ -225,9 +225,9 @@ const RECORD_AUTO_STOP_BYTES = 9 * 1024 * 1024;
 
   if (done) {
     return (
-      <div className="rounded-2xl border border-leaf bg-leaf-light/50 p-4">
-        <p className="font-extrabold text-green-900">✅ Gravação enviada!</p>
-        <p className="text-sm text-green-900">
+      <div className="rounded-2xl border border-plum bg-plum/20 p-4">
+        <p className="font-extrabold text-green-300">✅ Gravação enviada!</p>
+        <p className="text-sm text-green-300">
           O professor vai ouvir e responder na próxima aula (ou pedir revisão, se precisar). Missão concluída — +20 XP.
         </p>
       </div>
@@ -235,8 +235,8 @@ const RECORD_AUTO_STOP_BYTES = 9 * 1024 * 1024;
   }
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-white p-4">
-      <p className="mb-3 font-extrabold text-stone-800">Gravar e se autoavaliar</p>
+    <div className="rounded-2xl border border-line bg-surface p-4">
+      <p className="mb-3 font-extrabold text-ink">Gravar e se autoavaliar</p>
       <div className="mb-3 flex flex-wrap items-center gap-2">
         {!recording ? (
           <button
@@ -257,7 +257,7 @@ const RECORD_AUTO_STOP_BYTES = 9 * 1024 * 1024;
           <audio ref={audioRef} src={localUrl} controls className="max-w-full" />
         )}
       </div>
-      {error && <p className="mb-3 text-sm font-bold text-red-600">{error}</p>}
+      {error && <p className="mb-3 text-sm font-bold text-red-400">{error}</p>}
       {limitReached && localUrl && (
         <p className="mb-3 text-sm font-bold text-amber-700">
           A gravação parou sozinha no limite de 9 MB. Dá para enviar este trecho — ou grave um
@@ -266,18 +266,18 @@ const RECORD_AUTO_STOP_BYTES = 9 * 1024 * 1024;
       )}
       {localUrl && (
         <>
-          <p className="mb-2 text-sm font-bold text-stone-700">
+          <p className="mb-2 text-sm font-bold text-ink">
             Ouça a sua gravação e avalie com sinceridade (1 a 5 estrelas por critério):
           </p>
           {criteria.map((c) => (
             <div key={c.id} className="mb-2 flex flex-wrap items-center justify-between gap-2">
-              <span className="text-sm text-stone-700">{c.label}</span>
+              <span className="text-sm text-ink">{c.label}</span>
               <div className="flex gap-1">
                 {[1, 2, 3, 4, 5].map((n) => (
                   <button
                     key={n}
                     onClick={() => setStars((s) => ({ ...s, [c.id]: n }))}
-                    className={`text-2xl ${(stars[c.id] ?? 0) >= n ? 'text-honey' : 'text-stone-300'}`}
+                    className={`text-2xl ${(stars[c.id] ?? 0) >= n ? 'text-honey' : 'text-white/20'}`}
                     aria-label={`${n} estrelas`}
                   >
                     ★
@@ -290,17 +290,17 @@ const RECORD_AUTO_STOP_BYTES = 9 * 1024 * 1024;
             value={note}
             onChange={(e) => setNote(e.target.value)}
             placeholder="O que aconteceu? (ex.: saiu limpo; falhou no Dó grave; o ritmo saiu)"
-            className="mb-3 w-full rounded-xl border border-stone-300 p-3 text-sm"
+            className="mb-3 w-full rounded-xl border border-line p-3 text-sm"
             rows={2}
           />
           <button
             onClick={submit}
             disabled={uploading || criteria.some((c) => !stars[c.id])}
-            className="w-full rounded-xl bg-leaf px-5 py-3 font-extrabold text-white hover:bg-leaf-dark disabled:opacity-50"
+            className="w-full rounded-xl bg-plum px-5 py-3 font-extrabold text-white hover:bg-plum-dark disabled:opacity-50"
           >
             {uploading ? 'Enviando…' : 'Enviar gravação e concluir a missão (+20 XP)'}
           </button>
-          <p className="mt-2 text-xs text-stone-500">
+          <p className="mt-2 text-xs text-muted">
             Marcar 1–2 estrelas num critério registra a dificuldade — o app sugere exercícios de reforço para ela.
           </p>
         </>

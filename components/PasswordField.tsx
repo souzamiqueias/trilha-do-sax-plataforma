@@ -27,7 +27,7 @@ export default function PasswordField({
 }) {
   const [visible, setVisible] = useState(false);
   return (
-    <label className="text-sm font-bold text-stone-700">
+    <label className="text-sm font-bold text-ink">
       {label}
       <span className="relative mt-1 block">
         <input
@@ -37,14 +37,14 @@ export default function PasswordField({
           autoComplete={autoComplete}
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          className="w-full rounded-xl border border-stone-300 p-3 pr-20 font-normal"
+          className="w-full rounded-xl border border-line p-3 pr-20 font-normal"
           placeholder={placeholder}
         />
         <button
           type="button"
           onClick={() => setVisible((v) => !v)}
           aria-label={visible ? 'Ocultar senha' : 'Mostrar senha'}
-          className="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg px-2 py-1 text-sm font-bold text-leaf-dark hover:bg-leaf-light/60"
+          className="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg px-2 py-1 text-sm font-bold text-plum-light hover:bg-plum/20"
         >
           {visible ? 'Ocultar' : 'Mostrar'}
         </button>

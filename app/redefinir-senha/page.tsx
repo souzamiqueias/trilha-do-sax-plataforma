@@ -77,17 +77,17 @@ export default function ResetPasswordPage() {
       <h1 className="mt-2 text-center text-3xl font-extrabold">Criar senha nova</h1>
 
       {status === 'checking' && (
-        <p className="mt-6 text-center text-sm text-stone-600">Verificando o link…</p>
+        <p className="mt-6 text-center text-sm text-muted">Verificando o link…</p>
       )}
 
       {status === 'invalid' && (
-        <div className="mt-6 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
+        <div className="mt-6 rounded-xl border border-amber-400/30 bg-amber-400/10 p-4 text-sm text-amber-200">
           <p className="font-bold">Este link não vale mais.</p>
           <p className="mt-1">
             O link de recuperação vale por 1 hora e só pode ser usado uma vez. Peça um link novo.
           </p>
           <p className="mt-4 text-center">
-            <Link href="/recuperar-senha" className="font-bold text-leaf-dark underline">
+            <Link href="/recuperar-senha" className="font-bold text-plum-light underline">
               Pedir outro link
             </Link>
           </p>
@@ -95,10 +95,10 @@ export default function ResetPasswordPage() {
       )}
 
       {status === 'done' && (
-        <div className="mt-6 rounded-xl bg-leaf-light/60 p-4 text-sm font-bold text-green-900">
+        <div className="mt-6 rounded-xl bg-plum/20 p-4 text-sm font-bold text-green-300">
           <p>Senha trocada! Anote ela num lugar seguro.</p>
           <p className="mt-4 text-center">
-            <Link href="/login" className="font-bold text-leaf-dark underline">
+            <Link href="/login" className="font-bold text-plum-light underline">
               Entrar com a senha nova
             </Link>
           </p>
@@ -123,11 +123,11 @@ export default function ResetPasswordPage() {
             minLength={6}
             autoComplete="new-password"
           />
-          {error && <p className="text-sm font-bold text-red-600">{error}</p>}
+          {error && <p className="text-sm font-bold text-red-400">{error}</p>}
           <button
             type="submit"
             disabled={loading}
-            className="rounded-xl bg-leaf px-5 py-3 font-extrabold text-white hover:bg-leaf-dark disabled:opacity-50"
+            className="rounded-xl bg-plum px-5 py-3 font-extrabold text-white hover:bg-plum-dark disabled:opacity-50"
           >
             {loading ? 'Trocando…' : 'Trocar a senha'}
           </button>

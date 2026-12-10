@@ -70,29 +70,29 @@ export default function TeacherStudentPanel({
       <section>
         <h2 className="mb-3 text-lg font-extrabold">🎙️ Gravações do aluno</h2>
         {recordings.length === 0 && (
-          <p className="text-sm text-stone-600">Nenhuma gravação enviada ainda.</p>
+          <p className="text-sm text-muted">Nenhuma gravação enviada ainda.</p>
         )}
         <div className="flex flex-col gap-3">
           {recordings.map((r) => (
-            <div key={r.id} className="rounded-2xl border border-stone-200 bg-white p-4">
+            <div key={r.id} className="rounded-2xl border border-line bg-surface p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="font-extrabold">{r.missionTitle}</p>
                 <span
                   className={`rounded-full px-2 py-0.5 text-xs font-bold ${
                     r.status === 'approved'
-                      ? 'bg-leaf-light/70 text-green-800'
+                      ? 'bg-green-400/15 text-green-300'
                       : r.status === 'revision'
                         ? 'bg-amber-100 text-amber-800'
-                        : 'bg-stone-200 text-stone-700'
+                        : 'bg-white/10 text-ink'
                   }`}
                 >
                   {r.status === 'approved' ? 'Aprovada' : r.status === 'revision' ? 'Revisão pedida' : 'Aguardando'}
                 </span>
               </div>
-              <p className="text-xs text-stone-500">{new Date(r.createdAt).toLocaleString('pt-BR')}</p>
+              <p className="text-xs text-muted">{new Date(r.createdAt).toLocaleString('pt-BR')}</p>
               <audio src={r.audioUrl} controls className="mt-2 w-full" />
               {r.selfAssessment && (
-                <div className="mt-2 text-sm text-stone-700">
+                <div className="mt-2 text-sm text-ink">
                   <p className="font-bold">Autoavaliação do aluno:</p>
                   {Object.entries(r.selfAssessment.criteria).map(([k, v]) => (
                     <p key={k}>
@@ -110,13 +110,13 @@ export default function TeacherStudentPanel({
                 <button
                   onClick={() => run(`ap-${r.id}`, () => approveRecording(r.id), 'Gravação aprovada.')}
                   disabled={busy === `ap-${r.id}`}
-                  className="rounded-xl bg-leaf px-4 py-2 font-extrabold text-white hover:bg-leaf-dark disabled:opacity-50"
+                  className="rounded-xl bg-plum px-4 py-2 font-extrabold text-white hover:bg-plum-dark disabled:opacity-50"
                 >
                   ✅ Aprovar
                 </button>
                 <button
                   onClick={() => setRevisionFor(revisionFor === r.id ? null : r.id)}
-                  className="rounded-xl bg-amber-500 px-4 py-2 font-extrabold text-white hover:bg-amber-600"
+                  className="rounded-xl bg-amber-400/100 px-4 py-2 font-extrabold text-white hover:bg-amber-600"
                 >
                   Pedir revisão
                 </button>
@@ -127,7 +127,7 @@ export default function TeacherStudentPanel({
                     value={feedback[r.id] ?? ''}
                     onChange={(e) => setFeedback((f) => ({ ...f, [r.id]: e.target.value }))}
                     placeholder="O que precisa melhorar? (ex.: o Dó grave falhou — mais ar, devagar e cheio)"
-                    className="w-full rounded-xl border border-stone-300 p-3 text-sm"
+                    className="w-full rounded-xl border border-line p-3 text-sm"
                     rows={2}
                   />
                   <button
@@ -135,7 +135,7 @@ export default function TeacherStudentPanel({
                       run(`rv-${r.id}`, () => requestRevision(r.id, feedback[r.id] ?? ''), 'Revisão pedida.')
                     }
                     disabled={busy === `rv-${r.id}` || !(feedback[r.id] ?? '').trim()}
-                    className="mt-2 rounded-xl bg-amber-500 px-4 py-2 font-extrabold text-white disabled:opacity-50"
+                    className="mt-2 rounded-xl bg-amber-400/100 px-4 py-2 font-extrabold text-white disabled:opacity-50"
                   >
                     Enviar pedido de revisão
                   </button>
@@ -151,13 +151,13 @@ export default function TeacherStudentPanel({
         <h2 className="mb-3 text-lg font-extrabold">📚 Lições — validar domínio e liberar</h2>
         <div className="flex flex-col gap-2">
           {lessons.map((l) => (
-            <div key={l.id} className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-stone-200 bg-white p-3">
+            <div key={l.id} className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-line bg-surface p-3">
               <div className="flex items-center gap-2">
                 <span className="font-bold">
                   Aula {l.number} — {l.title}
                 </span>
                 <LevelBadge level={l.level} />
-                {!l.unlocked && <span className="text-xs font-bold text-stone-500">🔒 bloqueada</span>}
+                {!l.unlocked && <span className="text-xs font-bold text-muted">🔒 bloqueada</span>}
               </div>
               <div className="flex gap-2">
                 <button
@@ -170,7 +170,7 @@ export default function TeacherStudentPanel({
                 <button
                   onClick={() => run(`un-${l.id}`, () => manualUnlock(studentId, l.id), 'Lição liberada manualmente.')}
                   disabled={busy === `un-${l.id}` || l.unlocked}
-                  className="rounded-xl bg-stone-800 px-3 py-2 text-sm font-extrabold text-white hover:bg-stone-700 disabled:opacity-50"
+                  className="rounded-xl bg-plum px-3 py-2 text-sm font-extrabold text-white hover:bg-white/10 disabled:opacity-50"
                 >
                   🔓 Liberar manualmente
                 </button>
@@ -185,14 +185,14 @@ export default function TeacherStudentPanel({
         <section>
           <h2 className="mb-3 text-lg font-extrabold">💡 Dificuldades e reforços sugeridos</h2>
           {difficulties.length > 0 && (
-            <p className="mb-2 text-sm text-stone-700">
+            <p className="mb-2 text-sm text-ink">
               Dificuldades repetidas: {difficulties.map((d) => `${d.key} (${d.count}x)`).join(', ')}.
             </p>
           )}
           {recommendations.map((r) => (
             <div key={r.id} className="mb-2 rounded-xl border border-sky/30 bg-sky/5 p-3">
               <p className="font-extrabold">{r.title}</p>
-              <p className="whitespace-pre-line text-sm text-stone-600">{r.body}</p>
+              <p className="whitespace-pre-line text-sm text-muted">{r.body}</p>
             </div>
           ))}
         </section>
@@ -205,7 +205,7 @@ export default function TeacherStudentPanel({
           value={observation}
           onChange={(e) => setObservation(e.target.value)}
           placeholder="Ex.: embocadura melhorou; Dó grave ainda falha quando o ar acaba; trouxe a música que ela citou na Aula 1."
-          className="w-full rounded-xl border border-stone-300 p-3 text-sm"
+          className="w-full rounded-xl border border-line p-3 text-sm"
           rows={3}
         />
         <button
@@ -214,7 +214,7 @@ export default function TeacherStudentPanel({
             setObservation('');
           }}
           disabled={busy === 'obs' || !observation.trim()}
-          className="mt-2 rounded-xl bg-stone-900 px-4 py-2 font-extrabold text-white disabled:opacity-50"
+          className="mt-2 rounded-xl bg-surface px-4 py-2 font-extrabold text-white disabled:opacity-50"
         >
           Salvar observação
         </button>
@@ -241,13 +241,13 @@ export default function TeacherStudentPanel({
           </button>
         ) : (
           <>
-            <p className="mb-2 text-sm text-stone-600">
+            <p className="mb-2 text-sm text-muted">
               Rascunho gerado a partir da atividade real do aluno — edite antes de salvar.
             </p>
             <textarea
               value={summaryDraft}
               onChange={(e) => setSummaryDraft(e.target.value)}
-              className="w-full rounded-xl border border-stone-300 p-3 font-mono text-sm"
+              className="w-full rounded-xl border border-line p-3 font-mono text-sm"
               rows={14}
             />
             <div className="mt-2 flex gap-2">
@@ -257,13 +257,13 @@ export default function TeacherStudentPanel({
                   setSummaryOpen(false);
                 }}
                 disabled={busy === 'sum' || !summaryDraft.trim()}
-                className="rounded-xl bg-leaf px-4 py-2 font-extrabold text-white hover:bg-leaf-dark disabled:opacity-50"
+                className="rounded-xl bg-plum px-4 py-2 font-extrabold text-white hover:bg-plum-dark disabled:opacity-50"
               >
                 Salvar resumo
               </button>
               <button
                 onClick={() => setSummaryOpen(false)}
-                className="rounded-xl bg-stone-200 px-4 py-2 font-extrabold text-stone-700"
+                className="rounded-xl bg-white/10 px-4 py-2 font-extrabold text-ink"
               >
                 Descartar
               </button>
@@ -275,22 +275,22 @@ export default function TeacherStudentPanel({
       {/* Histórico */}
       <section>
         <h2 className="mb-3 text-lg font-extrabold">🕘 Histórico do aluno</h2>
-        {notes.length === 0 && <p className="text-sm text-stone-600">Nenhum registro ainda.</p>}
+        {notes.length === 0 && <p className="text-sm text-muted">Nenhum registro ainda.</p>}
         <div className="flex flex-col gap-2">
           {notes.map((n) => (
-            <div key={n.id} className="rounded-2xl border border-stone-200 bg-white p-3">
-              <p className="text-xs font-bold text-stone-500">
+            <div key={n.id} className="rounded-2xl border border-line bg-surface p-3">
+              <p className="text-xs font-bold text-muted">
                 {n.kind === 'lesson_summary' ? '📋 Resumo pós-aula' : '📝 Observação'} ·{' '}
                 {new Date(n.createdAt).toLocaleString('pt-BR')}
               </p>
-              <p className="mt-1 whitespace-pre-line text-sm text-stone-700">{n.content}</p>
+              <p className="mt-1 whitespace-pre-line text-sm text-ink">{n.content}</p>
             </div>
           ))}
         </div>
       </section>
 
-      {msg && <p className="rounded-xl bg-leaf-light/60 p-3 text-sm font-bold text-green-900">{msg}</p>}
-      <p className="text-xs text-stone-500">
+      {msg && <p className="rounded-xl bg-plum/20 p-3 text-sm font-bold text-green-300">{msg}</p>}
+      <p className="text-xs text-muted">
         Aluno: {studentName} · O Ouro de cada lição só é dado com a sua validação — o app nunca valida
         domínio sozinho.
       </p>

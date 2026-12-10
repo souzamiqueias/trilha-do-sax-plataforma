@@ -85,11 +85,11 @@ export default async function ProfessorAlunoPage({ params }: { params: Promise<{
   return (
     <div className="flex flex-col gap-5">
       <div>
-        <Link href="/professor" className="text-sm font-bold text-stone-400 underline">
+        <Link href="/professor" className="text-sm font-bold text-muted underline">
           ← Voltar para os alunos
         </Link>
         <h1 className="mt-1 text-2xl font-extrabold">{student.name || student.email}</h1>
-        <p className="text-stone-600">
+        <p className="text-muted">
           {student.email}
           {student.instrument ? ` · sax ${student.instrument}` : ''}
           {state ? ` · ⭐ ${state.xpTotal} XP · 🔥 ${state.streak} dias seguidos · ${state.minutesToday} min hoje` : ''}
@@ -110,7 +110,7 @@ export default async function ProfessorAlunoPage({ params }: { params: Promise<{
                       ? 'bg-slate-200 text-slate-800'
                       : l.level === 'bronze'
                         ? 'bg-amber-100 text-amber-800'
-                        : 'bg-stone-100 text-stone-500'
+                        : 'bg-white/5 text-muted'
                 }`}
               >
                 Aula {l.number}: {l.level ?? 'não iniciada'}

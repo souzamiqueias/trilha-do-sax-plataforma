@@ -17,9 +17,9 @@ export default async function TeacherMediaSlot({ lessonId }: { lessonId: string 
 
   if (videos.length === 0) {
     return (
-      <div className="rounded-2xl border-2 border-dashed border-stone-300 bg-stone-50 p-4 text-center">
-        <p className="font-extrabold text-stone-600">🎥 Vídeo demonstrativo de embocadura</p>
-        <p className="mt-1 text-sm text-stone-500">
+      <div className="rounded-2xl border-2 border-dashed border-line bg-surface-2 p-4 text-center">
+        <p className="font-extrabold text-muted">🎥 Vídeo demonstrativo de embocadura</p>
+        <p className="mt-1 text-sm text-muted">
           Espaço reservado: o professor ainda não enviou o vídeo demonstrativo. Quando ele enviar,
           o vídeo aparece aqui.
         </p>
@@ -28,12 +28,12 @@ export default async function TeacherMediaSlot({ lessonId }: { lessonId: string 
   }
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-white p-4">
-      <p className="mb-2 font-extrabold text-stone-800">🎥 Vídeo demonstrativo de embocadura (professor)</p>
+    <div className="rounded-2xl border border-line bg-surface p-4">
+      <p className="mb-2 font-extrabold text-ink">🎥 Vídeo demonstrativo de embocadura (professor)</p>
       {videos.map((v) => (
         <figure key={v.url} className="mb-3">
           <video src={v.url} controls className="w-full rounded-xl" />
-          <figcaption className="mt-1 text-sm text-stone-600">{v.label}</figcaption>
+          <figcaption className="mt-1 text-sm text-muted">{v.label}</figcaption>
         </figure>
       ))}
     </div>

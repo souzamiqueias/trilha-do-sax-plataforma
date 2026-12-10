@@ -48,29 +48,29 @@ export default function SignupPage() {
     <main className="mx-auto flex min-h-screen w-full max-w-md flex-col justify-center px-4 py-10">
       <p className="text-center text-4xl">🎷</p>
       <h1 className="mt-2 text-center text-3xl font-extrabold">Criar conta — aluno</h1>
-      <p className="mt-1 text-center text-stone-600">
+      <p className="mt-1 text-center text-muted">
         Qual é o seu sax? Os áudios de referência mudam com o instrumento: um Dó escrito soa Mi♭ no alto e Si♭ no tenor.
       </p>
       <form onSubmit={submit} className="mt-6 flex flex-col gap-3">
-        <label className="text-sm font-bold text-stone-700">
+        <label className="text-sm font-bold text-ink">
           Seu nome
           <input
             type="text"
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="mt-1 w-full rounded-xl border border-stone-300 p-3 font-normal"
+            className="mt-1 w-full rounded-xl border border-line p-3 font-normal"
             placeholder="Como o professor deve te chamar?"
           />
         </label>
-        <label className="text-sm font-bold text-stone-700">
+        <label className="text-sm font-bold text-ink">
           E-mail
           <input
             type="email"
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="mt-1 w-full rounded-xl border border-stone-300 p-3 font-normal"
+            className="mt-1 w-full rounded-xl border border-line p-3 font-normal"
             placeholder="voce@exemplo.com"
           />
         </label>
@@ -83,7 +83,7 @@ export default function SignupPage() {
           autoComplete="new-password"
         />
         <fieldset>
-          <legend className="text-sm font-bold text-stone-700">Qual é o sax?</legend>
+          <legend className="text-sm font-bold text-ink">Qual é o sax?</legend>
           <div className="mt-1 flex gap-2">
             {(
               [
@@ -97,29 +97,29 @@ export default function SignupPage() {
                 onClick={() => setInstrument(opt.value)}
                 className={`flex-1 rounded-xl border-2 px-4 py-3 font-extrabold ${
                   instrument === opt.value
-                    ? 'border-leaf bg-leaf-light/60 text-green-900'
-                    : 'border-stone-300 bg-white text-stone-700'
+                    ? 'border-plum bg-plum/20 text-green-300'
+                    : 'border-line bg-surface text-ink'
                 }`}
               >
                 {opt.label}
               </button>
             ))}
           </div>
-          <p className="mt-1 text-xs text-stone-500">Você pode trocar depois, na sua tela inicial.</p>
+          <p className="mt-1 text-xs text-muted">Você pode trocar depois, na sua tela inicial.</p>
         </fieldset>
-        {error && <p className="text-sm font-bold text-red-600">{error}</p>}
-        {notice && <p className="rounded-xl bg-leaf-light/60 p-3 text-sm font-bold text-green-900">{notice}</p>}
+        {error && <p className="text-sm font-bold text-red-400">{error}</p>}
+        {notice && <p className="rounded-xl bg-plum/20 p-3 text-sm font-bold text-green-300">{notice}</p>}
         <button
           type="submit"
           disabled={loading}
-          className="rounded-xl bg-leaf px-5 py-3 font-extrabold text-white hover:bg-leaf-dark disabled:opacity-50"
+          className="rounded-xl bg-plum px-5 py-3 font-extrabold text-white hover:bg-plum-dark disabled:opacity-50"
         >
           {loading ? 'Criando…' : 'Criar conta e começar'}
         </button>
       </form>
-      <p className="mt-4 text-center text-sm text-stone-600">
+      <p className="mt-4 text-center text-sm text-muted">
         Já tem conta?{' '}
-        <Link href="/login" className="font-bold text-leaf-dark underline">
+        <Link href="/login" className="font-bold text-plum-light underline">
           Entrar
         </Link>
       </p>

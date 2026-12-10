@@ -84,12 +84,12 @@ export function FigureLegend({ kinds }: { kinds: FigureKind[] }) {
   return (
     <div className="mb-3 flex flex-wrap gap-3">
       {kinds.map((k) => (
-        <div key={k} className="flex items-center gap-1 rounded-xl border border-stone-200 bg-white px-2 py-1">
+        <div key={k} className="flex items-center gap-1 rounded-xl border border-line bg-surface px-2 py-1">
           <Figure kind={k} size={36} />
-          <span className="text-xs font-bold text-stone-700">
+          <span className="text-xs font-bold text-ink">
             {FIGURE_INFO[k].name}
             <br />
-            <span className="font-normal text-stone-500">{FIGURE_INFO[k].beats}</span>
+            <span className="font-normal text-muted">{FIGURE_INFO[k].beats}</span>
           </span>
         </div>
       ))}

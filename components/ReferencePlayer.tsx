@@ -142,9 +142,9 @@ export default function ReferencePlayer({
     .map((e) => `${e.note} (${concertNoteName(e.note!, e.octave ?? 5, instrument)} no ${instrument === 'alto' ? 'alto' : 'tenor'})`);
 
   return (
-    <div className="rounded-2xl border border-stone-200 bg-white p-4">
+    <div className="rounded-2xl border border-line bg-surface p-4">
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-        <span className="font-extrabold text-stone-800">Ouvir a referência</span>
+        <span className="font-extrabold text-ink">Ouvir a referência</span>
         {referenceAudioUrl ? (
           <span className="rounded-full bg-sky/10 px-2 py-0.5 text-xs font-bold text-sky-700">
             🎙️ Gravação do professor{referenceLabel ? ` — ${referenceLabel}` : ''}
@@ -160,7 +160,7 @@ export default function ReferencePlayer({
         <audio ref={audioRef} src={referenceAudioUrl} onEnded={() => setPlaying(false)} className="hidden" />
       )}
 
-      <p className="mb-3 text-sm text-stone-600">
+      <p className="mb-3 text-sm text-muted">
         Notas: {noteNames.join(' · ')}. Um Dó escrito soa{' '}
         {instrument === 'alto' ? 'Mi♭ no sax alto' : 'Si♭ no sax tenor'}.
       </p>
@@ -169,7 +169,7 @@ export default function ReferencePlayer({
         {Array.from({ length: totalBeats }).map((_, i) => (
           <div
             key={i}
-            className={`h-3 flex-1 rounded-full ${playing && currentBeat === i ? 'bg-leaf' : 'bg-stone-200'}`}
+            className={`h-3 flex-1 rounded-full ${playing && currentBeat === i ? 'bg-plum' : 'bg-white/10'}`}
           />
         ))}
       </div>
@@ -178,7 +178,7 @@ export default function ReferencePlayer({
           do professor, o andamento é a velocidade do áudio, abaixo. */}
       {!referenceAudioUrl && (
         <>
-          <label className="mb-1 block text-xs font-bold text-stone-500">
+          <label className="mb-1 block text-xs font-bold text-muted">
             Andamento para tocar junto: {bpm} bpm
           </label>
           <input
@@ -197,7 +197,7 @@ export default function ReferencePlayer({
             Tocando junto com a gravação do professor — ajuste a velocidade abaixo. O andamento em
             bpm só vale para o tom sintetizado.
           </p>
-          <label className="mb-1 block text-xs font-bold text-stone-500">
+          <label className="mb-1 block text-xs font-bold text-muted">
             Velocidade do áudio do professor: {clampRate(audioRate).toFixed(2)}x
           </label>
           <input
@@ -219,11 +219,11 @@ export default function ReferencePlayer({
       <div className="flex flex-wrap items-center gap-2">
         <button
           onClick={toggle}
-          className="rounded-xl bg-leaf px-5 py-3 font-extrabold text-white hover:bg-leaf-dark"
+          className="rounded-xl bg-plum px-5 py-3 font-extrabold text-white hover:bg-plum-dark"
         >
           {playing ? '⏸ Parar' : '▶ Ouvir / tocar junto'}
         </button>
-        <label className="flex cursor-pointer items-center gap-2 rounded-xl bg-stone-100 px-3 py-3 text-sm font-bold text-stone-700">
+        <label className="flex cursor-pointer items-center gap-2 rounded-xl bg-white/5 px-3 py-3 text-sm font-bold text-ink">
           <input type="checkbox" checked={loop} onChange={(e) => setLoop(e.target.checked)} />
           Repetir o trecho
         </label>
@@ -236,7 +236,7 @@ export default function ReferencePlayer({
           </button>
         )}
       </div>
-      <p className="mt-2 text-xs text-stone-500">
+      <p className="mt-2 text-xs text-muted">
         Dica: ouça primeiro, depois toque junto no mesmo andamento. A pausa também é tocada — o silêncio faz parte do exercício.
       </p>
     </div>

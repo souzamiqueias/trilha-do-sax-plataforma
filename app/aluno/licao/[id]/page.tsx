@@ -32,7 +32,7 @@ export default async function LicaoPage({ params }: { params: Promise<{ id: stri
   return (
     <div className="flex flex-col gap-4">
       <div>
-        <Link href={`/aluno/mundo/${lesson.world}`} className="text-sm font-bold text-leaf-dark underline">
+        <Link href={`/aluno/mundo/${lesson.world}`} className="text-sm font-bold text-plum-light underline">
           ← Voltar ao mundo
         </Link>
         <div className="mt-1 flex items-center gap-2">
@@ -41,8 +41,8 @@ export default async function LicaoPage({ params }: { params: Promise<{ id: stri
           </h1>
           <LevelBadge level={level ?? null} />
         </div>
-        <p className="mt-1 text-stone-600">{lesson.objective}</p>
-        <p className="mt-1 text-xs text-stone-500">Fontes: {lesson.source}</p>
+        <p className="mt-1 text-muted">{lesson.objective}</p>
+        <p className="mt-1 text-xs text-muted">Fontes: {lesson.source}</p>
       </div>
 
       {!unlocked && (
@@ -54,8 +54,8 @@ export default async function LicaoPage({ params }: { params: Promise<{ id: stri
 
       <Card>
         <SectionTitle>🏫 Na aula presencial</SectionTitle>
-        <p className="text-sm text-stone-700">{lesson.inPerson}</p>
-        <p className="mt-2 text-xs text-stone-500">
+        <p className="text-sm text-ink">{lesson.inPerson}</p>
+        <p className="mt-2 text-xs text-muted">
           O app é o treino entre as aulas; a aula é onde o professor corrige som, embocadura e postura.
         </p>
       </Card>
@@ -66,15 +66,15 @@ export default async function LicaoPage({ params }: { params: Promise<{ id: stri
           {lesson.missions.map((mission) => {
             const done = state.missionsDone.has(mission.id);
             return (
-              <Card key={mission.id} className={done ? 'border-leaf' : ''}>
+              <Card key={mission.id} className={done ? 'border-plum' : ''}>
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <p className="font-extrabold text-stone-900">
+                    <p className="font-extrabold text-ink">
                       {KIND_LABELS[mission.kind]} — {mission.title}
                       {mission.reinforcement ? ' (reforço)' : ''}
                     </p>
-                    <p className="text-sm text-stone-600">{mission.description}</p>
-                    <p className="mt-1 text-xs font-bold text-stone-500">
+                    <p className="text-sm text-muted">{mission.description}</p>
+                    <p className="mt-1 text-xs font-bold text-muted">
                       +{mission.xp} XP · {mission.competencies.join(' · ')}
                     </p>
                   </div>
@@ -83,7 +83,7 @@ export default async function LicaoPage({ params }: { params: Promise<{ id: stri
                 {unlocked && (
                   <Link
                     href={`/aluno/missao/${mission.id}`}
-                    className="mt-3 inline-block rounded-xl bg-leaf px-4 py-2 font-extrabold text-white hover:bg-leaf-dark"
+                    className="mt-3 inline-block rounded-xl bg-plum px-4 py-2 font-extrabold text-white hover:bg-plum-dark"
                   >
                     {done ? 'Revisar missão' : 'Começar missão →'}
                   </Link>

@@ -17,14 +17,14 @@ export default async function PraticaPage() {
     <div className="flex flex-col gap-4">
       <div>
         <h1 className="text-2xl font-extrabold">Prática livre</h1>
-        <p className="text-stone-600">
+        <p className="text-muted">
           Os exercícios que você repete em casa: notas longas, oitava, escalas, melodia. Registre o que
           praticou e por quanto tempo — vale 10 XP por dia.
         </p>
       </div>
       <Card>
         <SectionTitle>🎯 Sugestão de rotina (5–10 min)</SectionTitle>
-        <ul className="list-disc pl-5 text-sm text-stone-700">
+        <ul className="list-disc pl-5 text-sm text-ink">
           <li>Som longo na boquilha: 3 vezes, som contínuo por 3 segundos</li>
           <li>Oitava (Dó grave ao Dó médio, com pausas) + mini-melodia, 2 vezes</li>
           <li>Escala do dia, 5 vezes, devagar, som limpo</li>

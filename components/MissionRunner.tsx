@@ -68,12 +68,12 @@ export default function MissionRunner({
   return (
     <div className="flex flex-col gap-4">
       <div>
-        <p className="text-sm font-bold text-stone-500">
+        <p className="text-sm font-bold text-muted">
           {lesson.title} · Aula {lesson.number} · {kindLabels[mission.kind]}
         </p>
-        <h1 className="text-2xl font-extrabold text-stone-900">{mission.title}</h1>
-        <p className="mt-1 text-stone-600">{mission.description}</p>
-        <p className="mt-2 text-sm font-bold text-leaf-dark">
+        <h1 className="text-2xl font-extrabold text-ink">{mission.title}</h1>
+        <p className="mt-1 text-muted">{mission.description}</p>
+        <p className="mt-2 text-sm font-bold text-plum-light">
           {done ? '✅ Missão concluída' : `+${mission.xp} XP ao concluir`}
           {mission.reinforcement ? ' · missão de reforço' : ''}
         </p>
@@ -96,31 +96,31 @@ export default function MissionRunner({
         <button
           onClick={() => finish(5)}
           disabled={saving}
-          className="rounded-xl bg-leaf px-5 py-3 font-extrabold text-white hover:bg-leaf-dark disabled:opacity-50"
+          className="rounded-xl bg-plum px-5 py-3 font-extrabold text-white hover:bg-plum-dark disabled:opacity-50"
         >
           {saving ? 'Salvando…' : `Ouvi a referência — concluir (+${mission.xp} XP)`}
         </button>
       )}
 
       {mission.kind === 'practice' && mission.steps && (
-        <div className="rounded-2xl border border-stone-200 bg-white p-4">
-          <p className="mb-3 font-extrabold text-stone-800">Checklist de prática</p>
+        <div className="rounded-2xl border border-line bg-surface p-4">
+          <p className="mb-3 font-extrabold text-ink">Checklist de prática</p>
           {mission.steps.map((step, i) => (
-            <label key={i} className="mb-2 flex cursor-pointer items-start gap-3 text-sm text-stone-700">
+            <label key={i} className="mb-2 flex cursor-pointer items-start gap-3 text-sm text-ink">
               <input
                 type="checkbox"
                 checked={!!checked[i]}
                 onChange={(e) => setChecked((c) => ({ ...c, [i]: e.target.checked }))}
                 className="mt-0.5 h-5 w-5 accent-[#58cc02]"
               />
-              <span className={checked[i] ? 'line-through text-stone-400' : ''}>{step}</span>
+              <span className={checked[i] ? 'line-through text-muted' : ''}>{step}</span>
             </label>
           ))}
           {!done && (
             <button
               onClick={() => finish(5)}
               disabled={saving || !mission.steps!.every((_, i) => checked[i])}
-              className="mt-3 w-full rounded-xl bg-leaf px-5 py-3 font-extrabold text-white hover:bg-leaf-dark disabled:opacity-50"
+              className="mt-3 w-full rounded-xl bg-plum px-5 py-3 font-extrabold text-white hover:bg-plum-dark disabled:opacity-50"
             >
               {saving ? 'Salvando…' : `Pratiquei tudo — concluir (+${mission.xp} XP)`}
             </button>
@@ -174,7 +174,7 @@ export default function MissionRunner({
             <button
               onClick={() => finish(5)}
               disabled={saving}
-              className="rounded-xl bg-leaf px-5 py-3 font-extrabold text-white hover:bg-leaf-dark disabled:opacity-50"
+              className="rounded-xl bg-plum px-5 py-3 font-extrabold text-white hover:bg-plum-dark disabled:opacity-50"
             >
               {saving ? 'Salvando…' : `Pratiquei o dedilhado — concluir (+${mission.xp} XP)`}
             </button>
@@ -183,9 +183,9 @@ export default function MissionRunner({
       )}
 
       {done && (
-        <div className="rounded-2xl border border-leaf bg-leaf-light/50 p-4 text-center">
-          <p className="font-extrabold text-green-900">✅ Missão concluída!</p>
-          <a href={`/aluno/licao/${lesson.id}`} className="mt-1 inline-block font-bold text-green-800 underline">
+        <div className="rounded-2xl border border-plum bg-plum/20 p-4 text-center">
+          <p className="font-extrabold text-green-300">✅ Missão concluída!</p>
+          <a href={`/aluno/licao/${lesson.id}`} className="mt-1 inline-block font-bold text-green-300 underline">
             Voltar para a lição
           </a>
         </div>
